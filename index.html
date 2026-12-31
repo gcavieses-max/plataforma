@@ -210,7 +210,7 @@
                         </div>
                         <div class="content-panel p-5">
                             <div class="font-mono text-xl sm:text-2xl font-semibold text-slate-100">VDR</div>
-                            <div class="text-xs text-slate-400 mt-1">Bóveda Documental AES-256</div>
+                            <div class="text-xs text-slate-400 mt-1">Seguimiento Documental</div>
                         </div>
                         <div class="content-panel p-5">
                             <div class="font-mono text-xl sm:text-2xl font-semibold text-slate-100">CV / ID</div>
@@ -246,7 +246,7 @@
                         <div class="p-6">
                             <div class="text-xs font-mono text-slate-400 uppercase mb-3">02 • Economía y Fiscal</div>
                             <h3 class="text-lg font-bold text-slate-100 mb-2">Impuestos y Economía</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed">Simulador de costos de cierre en BCS (ISABI, ISR, IVA, notaría) USD/MXN y comparador Fideicomiso vs. S. de R.L.</p>
+                            <p class="text-sm text-slate-400 leading-relaxed">Simulador de costos de cierre en BCS (ISABI, notaría, constitución) USD/MXN y comparador Fideicomiso vs. S. de R.L.</p>
                         </div>
                         <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
                             <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
@@ -294,7 +294,7 @@
                         <div class="p-6">
                             <div class="text-xs font-mono text-brass uppercase mb-3">06 • Área Privada</div>
                             <h3 class="text-lg font-bold text-slate-100 mb-2" data-i18n="card_clients_t">Sala de Clientes</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="card_clients_d">Área privada de seguimiento por expediente con barra de avance, bóveda documental segura y bitácora de hitos.</p>
+                            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="card_clients_d">Área privada de seguimiento por expediente con barra de avance, documentos y bitácora de hitos.</p>
                         </div>
                         <div class="px-6 py-3 bg-brass text-navy text-xs font-bold flex items-center justify-between">
                             <span>Acceder a Sala de Clientes</span><span>→</span>
@@ -318,7 +318,7 @@
                         <div class="p-6">
                             <div class="text-xs font-mono text-slate-400 uppercase mb-3">08 • Validación</div>
                             <h3 class="text-lg font-bold text-slate-100 mb-2" data-i18n="card_port_t">Trabajos y Certificados CV</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="card_port_d">Portafolio filtrable de casos completados y verificador oficial de constancias de colaboración para CV y LinkedIn.</p>
+                            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="card_port_d">Portafolio filtrable de casos completados y verificador de constancias de colaboración para CV y LinkedIn.</p>
                         </div>
                         <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
                             <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
@@ -329,8 +329,8 @@
                     <button type="button" onclick="navigateTo('contact')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
                         <div class="p-6">
                             <div class="text-xs font-mono text-slate-400 uppercase mb-3">09 • Mesa Internacional</div>
-                            <h3 class="text-lg font-bold text-slate-100 mb-2">Contacto &amp; Arquitectura</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed">Atención directa México (+52 612 176 9147) y Europa (+46 72 848 44 63), correo corporativo y plano técnico FastAPI.</p>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">Contacto Directo</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">Atención directa por WhatsApp en México (+52 612 176 9147) y Europa (+46 72 848 44 63), o por correo corporativo.</p>
                         </div>
                         <div class="px-6 py-3 bg-steel text-white text-xs font-semibold flex items-center justify-between">
                             <span data-i18n="open_contact">Contactar ahora</span><span>→</span>
@@ -433,7 +433,9 @@
                         </thead>
                         <tbody id="holding-table-body" class="divide-y divide-borderline/60 text-slate-300"></tbody>
                     </table>
+                    <p class="text-xs text-slate-400 leading-relaxed mt-5">Aplica a inmuebles en Zona Restringida y a sociedades mexicanas que admiten socios extranjeros. El fideicomiso admite uso residencial y no residencial. El aviso a la SRE se presenta dentro de los 60 días hábiles siguientes a la compra y es distinto de la inscripción en el RNIE. Rentar una vivienda puede considerarse uso residencial; consulte su caso antes de comprar.</p>
                 </div>
+                <p class="text-xs text-slate-400 leading-relaxed mt-5">Cálculo orientativo con porcentajes y costos fijos de referencia. No incluye ISR ni IVA, no es una cotización y no sustituye la asesoría fiscal o notarial.</p>
             </div>
         </section>
 
@@ -494,6 +496,7 @@
                         <button type="button" onclick="downloadGeoJSON()" class="w-full py-3 btn-primary text-sm">Descargar Ficha GeoJSON</button>
                     </div>
                 </div>
+                <p class="text-xs text-slate-400 leading-relaxed mt-5">Visor ilustrativo. No sustituye un levantamiento topográfico ni la consulta de las capas oficiales.</p>
             </div>
         </section>
 
@@ -520,6 +523,7 @@
                     </select>
                 </div>
                 <div id="esg-matrix" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                <p class="text-xs text-slate-400 leading-relaxed mt-5">Matriz orientativa. Los permisos aplicables dependen de cada proyecto y los determina la autoridad ambiental.</p>
             </div>
         </section>
 
@@ -562,10 +566,11 @@
                     </div>
                     <div class="content-panel p-6 sm:p-8 grid grid-cols-2 gap-4 content-center" id="tour-results"></div>
                 </div>
+                <p class="text-xs text-slate-400 leading-relaxed mt-5">Proyección orientativa basada en los valores que usted elige. No garantiza ingresos ni rendimientos.</p>
             </div>
         </section>
 
-        <!-- VIEW 7: CONTACTO GLOBAL Y ARQUITECTURA PYTHON/GITHUB -->
+        <!-- VIEW 7: CONTACTO GLOBAL -->
         <section id="view-contact" class="view-section py-12 sm:py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6">
                 <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
@@ -596,26 +601,6 @@
                     <button type="button" onclick="copyText('gcavieses@gmail.com', this)" class="btn-secondary px-6 py-2.5 text-sm">Copiar Correo</button>
                 </div>
 
-                <details class="content-panel p-6 sm:p-8">
-                    <summary class="cursor-pointer font-bold text-base text-white flex items-center justify-between">
-                        <span>Arquitectura Python (FastAPI) &amp; GitHub Repo Blueprint</span>
-                        <span class="text-xs font-mono text-brass">Ver estructura ↓</span>
-                    </summary>
-                    <pre class="mt-5 p-5 rounded bg-navy border border-borderline text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">bcs-nexus-global/
-├── app/
-│   ├── main.py              <span># FastAPI server + CORS + routers</span>
-│   ├── routers/
-│   │   ├── legal.py         <span># Fideicomisos, CLM, Due Diligence API</span>
-│   │   ├── tax.py           <span># Simulador fiscal USD/MXN</span>
-│   │   ├── gis.py           <span># PostGIS EPSG:32612 + GeoJSON</span>
-│   │   ├── esg.py           <span># Matriz SEMARNAT / ASEA / CONAGUA</span>
-│   │   ├── tourism.py       <span># ADR / RevPAR / Cap Rate engine</span>
-│   │   ├── clients.py       <span># Sala de Clientes VDR (RBAC + AES-256)</span>
-│   │   └── certificates.py  <span># Emisión y validación CV/LinkedIn</span>
-│   └── static/index.html    <span># Esta interfaz SPA conectada</span>
-├── requirements.txt
-└── Dockerfile</pre>
-                </details>
             </div>
         </section>
 
@@ -658,8 +643,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="content-panel p-6 sm:p-8">
                         <div class="flex items-center justify-between mb-5">
-                            <h3 class="text-lg font-bold text-white" data-i18n="cw_vault_t">Bóveda Documental Segura (VDR)</h3>
-                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-navy border border-borderline text-emerald-400">AES-256</span>
+                            <h3 class="text-lg font-bold text-white" data-i18n="cw_vault_t">Documentos del Expediente</h3>
                         </div>
                         <div id="cw-docs" class="space-y-2.5"></div>
                     </div>
@@ -699,7 +683,7 @@
                     </div>
                     <div class="content-panel p-6">
                         <div class="text-xs font-mono text-brass font-semibold mb-2">BENEFICIO 03</div>
-                        <h3 class="text-base font-bold text-white mb-2" data-i18n="cow_b3_t">Certificación Oficial para CV</h3>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="cow_b3_t">Certificación para CV</h3>
                         <p class="text-sm text-slate-400" data-i18n="cow_b3_d">Al concluir cada proyecto emitimos un certificado verificable con código único para respaldar tu experiencia en CV y LinkedIn.</p>
                     </div>
                 </div>
@@ -739,6 +723,7 @@
                             <button type="button" onclick="sendCoworkingWhatsApp('mx')" class="py-3 btn-primary text-sm">Postular vía WhatsApp MX</button>
                             <button type="button" onclick="sendCoworkingWhatsApp('eu')" class="py-3 rounded-md bg-steel hover:bg-steelHover text-white font-bold text-sm transition">Postular vía WhatsApp EU</button>
                         </div>
+                        <p class="text-xs text-slate-400">Al postularse, usted acepta que usemos sus datos para evaluar su solicitud. <button type="button" onclick="navigateTo('privacy')" class="underline hover:text-brass">Aviso de Privacidad</button></p>
                         <div id="cow-confirm" class="hidden p-4 rounded bg-navy border border-verified text-emerald-400 text-xs font-mono"></div>
                     </form>
                 </div>
@@ -758,7 +743,7 @@
                 <div class="content-panel p-6 sm:p-8 mb-12">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
                         <div>
-                            <div class="text-xs font-mono text-brass font-semibold mb-1">VALIDADOR OFICIAL • CV / LINKEDIN</div>
+                            <div class="text-xs font-mono text-brass font-semibold mb-1">VERIFICADOR • CV / LINKEDIN</div>
                             <h3 class="text-xl font-bold text-white" data-i18n="cert_ver_t">Verificador de Certificados de Colaboración</h3>
                         </div>
                         <div class="flex flex-wrap gap-2 text-xs font-mono">
@@ -787,6 +772,44 @@
                     </div>
                 </div>
                 <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 11: AVISO DE PRIVACIDAD -->
+        <section id="view-privacy" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-8">Aviso de Privacidad</h2>
+                <div class="content-panel p-6 sm:p-8 space-y-6 max-w-3xl">
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2">Responsable</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Cavieses y Asociados, con sede en Baja California Sur, México, es responsable del uso y la protección de los datos personales que usted nos comparte. Contacto: gcavieses@gmail.com.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2">Datos que recibimos</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Los que usted decide enviarnos por WhatsApp o correo: nombre, datos de contacto y el contenido de su consulta. En la postulación a la red profesional, también especialidad, modalidad de trabajo y enlace a LinkedIn o portafolio.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2">Para qué los usamos</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Para responder su consulta, preparar los servicios que solicite y evaluar su postulación. No los usamos con fines publicitarios sin su consentimiento.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2">Este sitio web</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">El formulario no guarda sus datos en el sitio: abre WhatsApp con el mensaje preparado y usted decide si lo envía. El alojamiento (GitHub Pages) y los proveedores de tipografías y estilos (Google Fonts y Tailwind) pueden recibir datos técnicos, como su dirección IP. WhatsApp aplica su propia política de privacidad.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2">Con quién los compartimos</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Solo con quienes deban intervenir en el servicio que usted solicite, como notarías, bancos o autoridades, y conforme a la ley.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2">Sus derechos</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Puede solicitar acceso, rectificación, cancelación u oposición (derechos ARCO), o retirar su consentimiento, escribiendo a gcavieses@gmail.com. Indique su nombre, el derecho que desea ejercer y un medio para responderle.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white mb-2">Cambios a este aviso</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Publicaremos cualquier cambio en esta misma página. Última actualización: 31 de diciembre de 2026.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -833,6 +856,7 @@
                 <button type="button" onclick="navigateTo('coworking')" class="hover:text-brass transition">Coworking</button>
                 <button type="button" onclick="navigateTo('portfolio')" class="hover:text-brass transition">Certificados</button>
                 <button type="button" onclick="navigateTo('contact')" class="hover:text-brass transition">Contacto</button>
+                <button type="button" onclick="navigateTo('privacy')" class="hover:text-brass transition">Aviso de Privacidad</button>
             </div>
         </div>
     </footer>
@@ -886,20 +910,20 @@
                 hero_btn1: 'Explorar Sala de Clientes', hero_btn2: 'Contacto México & Europa', kpi_eu: 'Atención Directa Internacional',
                 home_mod_tag: 'Ecosistema Integrado', home_mod_title: 'Áreas de Práctica Conectadas',
                 home_mod_sub: 'Seleccione un módulo para acceder a sus simuladores, matrices regulatorias y herramientas de seguimiento.',
-                card_clients_t: 'Sala de Clientes', card_clients_d: 'Área privada de seguimiento por expediente con barra de avance, bóveda documental segura y bitácora de hitos.',
+                card_clients_t: 'Sala de Clientes', card_clients_d: 'Área privada de seguimiento por expediente con barra de avance, documentos y bitácora de hitos.',
                 card_cowork_t: 'Coworking y Red Profesional', card_cowork_d: 'Espacio para abogados, topógrafos, arquitectos y economistas externos con postulación directa a proyectos.',
-                card_port_t: 'Trabajos y Certificados CV', card_port_d: 'Portafolio filtrable de casos completados y verificador oficial de constancias de colaboración para CV y LinkedIn.',
+                card_port_t: 'Trabajos y Certificados CV', card_port_d: 'Portafolio filtrable de casos completados y verificador de constancias de colaboración para CV y LinkedIn.',
                 open_mod: 'Ingresar al módulo', open_contact: 'Contactar ahora',
                 cli_tag: 'Área Privada • Bóveda VDR & Trazabilidad', cli_title: 'Sala de Clientes',
                 cli_sub: 'Seguimiento transparente por expediente: avance legal, topografía UTM, fiscal e impacto ambiental en un solo panel.',
                 cli_select_lbl: 'Seleccionar Expediente Demo', cw_overall_lbl: 'Avance Global',
-                cw_vault_t: 'Bóveda Documental Segura (VDR)', cw_log_t: 'Bitácora de Hitos y Notas del Consultor',
+                cw_vault_t: 'Documentos del Expediente', cw_log_t: 'Bitácora de Hitos y Notas del Consultor',
                 cw_wa_btn: 'Solicitar Acceso Privado por WhatsApp',
                 cw_net_tag: 'Red Interdisciplinaria • Remoto & BCS', cw_net_title: 'Coworking y Red Profesional',
                 cw_net_sub: 'Invitamos a abogados, topógrafos/SIG, arquitectos, economistas y consultores turísticos a colaborar en proyectos reales con clientes internacionales.',
                 cow_b1_t: 'Acceso a VDR y Deal Flow', cow_b1_d: 'Participación en expedientes de inversión inmobiliaria, turística y costera en Baja California Sur con clientes internacionales.',
                 cow_b2_t: 'Trabajo Flexible y Modular', cow_b2_d: 'Modalidad remota internacional, híbrida en BCS o por entregable/proyecto con alcance y honorarios definidos por contrato.',
-                cow_b3_t: 'Certificación Oficial para CV', cow_b3_d: 'Al concluir cada proyecto emitimos un certificado verificable con código único para respaldar tu experiencia en CV y LinkedIn.',
+                cow_b3_t: 'Certificación para CV', cow_b3_d: 'Al concluir cada proyecto emitimos un certificado verificable con código único para respaldar tu experiencia en CV y LinkedIn.',
                 cow_roles_t: 'Perfiles que Integramos', cow_form_t: 'Postulación a la Red de Coworking',
                 port_tag: 'Portafolio & Validación Profesional', port_title: 'Trabajos Realizados y Certificados CV',
                 port_sub: 'Explora proyectos ejecutados y verifica la validez de los Certificados de Colaboración emitidos por Cavieses y Asociados.',
@@ -916,20 +940,20 @@
                 hero_btn1: 'Explore Client Room', hero_btn2: 'Mexico & Europe Desk', kpi_eu: 'Direct International Support',
                 home_mod_tag: 'Integrated Ecosystem', home_mod_title: 'Connected Practice Divisions',
                 home_mod_sub: 'Select a module below to access its simulators, regulatory matrices, and tracking tools.',
-                card_clients_t: 'Client Workspace Room', card_clients_d: 'Private case tracking room with live progress bar, secure VDR document vault, and milestone activity log.',
+                card_clients_t: 'Client Workspace Room', card_clients_d: 'Private case tracking room with live progress bar, documents, and milestone activity log.',
                 card_cowork_t: 'Coworking & Talent Hub', card_cowork_d: 'Space for external lawyers, surveyors, architects, and economists with direct application and global deal flow.',
-                card_port_t: 'Work & CV Certificates', card_port_d: 'Filterable showcase of completed projects and official collaboration certificate verifier for CV and LinkedIn.',
+                card_port_t: 'Work & CV Certificates', card_port_d: 'Filterable showcase of completed projects and collaboration certificate verifier for CV and LinkedIn.',
                 open_mod: 'Open module', open_contact: 'Connect now',
                 cli_tag: 'Private Room • VDR Vault & Tracking', cli_title: 'Client Workspace Room',
                 cli_sub: 'Transparent tracking per file: legal, UTM topography, tax, and environmental progress in one executive dashboard.',
                 cli_select_lbl: 'Select Demo File', cw_overall_lbl: 'Overall Progress',
-                cw_vault_t: 'Secure Document Vault (VDR)', cw_log_t: 'Milestone Log & Consultant Notes',
+                cw_vault_t: 'File Documents', cw_log_t: 'Milestone Log & Consultant Notes',
                 cw_wa_btn: 'Request Private Access via WhatsApp',
                 cw_net_tag: 'Interdisciplinary Network • Remote & BCS', cw_net_title: 'Coworking & Talent Hub',
                 cw_net_sub: 'We invite lawyers, GIS surveyors, architects, economists, and tourism consultants to collaborate on real international client projects.',
                 cow_b1_t: 'VDR Access & Deal Flow', cow_b1_d: 'Work on real estate, tourism, and coastal investment files in Baja California Sur for international investors.',
                 cow_b2_t: 'Flexible Modular Work', cow_b2_d: 'International remote, hybrid in BCS, or project-based collaboration with clear contractual scope.',
-                cow_b3_t: 'Official CV Certification', cow_b3_d: 'Upon completion we issue a verifiable certificate with a unique code to validate your experience on CVs and LinkedIn.',
+                cow_b3_t: 'CV Certification', cow_b3_d: 'Upon completion we issue a verifiable certificate with a unique code to validate your experience on CVs and LinkedIn.',
                 cow_roles_t: 'Specialties We Integrate', cow_form_t: 'Apply to the Coworking Network',
                 port_tag: 'Portfolio & Credential Validation', port_title: 'Completed Work & CV Certificates',
                 port_sub: 'Browse completed projects and verify Collaboration Certificates issued by Cavieses y Asociados.',
@@ -940,6 +964,37 @@
         /* Diccionario ES → EN de todo el contenido que no usa data-i18n (textos fijos, atributos y datos dinámicos).
            La clave es el texto exacto en español. Para añadir contenido nuevo basta con agregar aquí su traducción. */
         const EN_TEXT = {
+            // Notas legales, orientativas y aviso de privacidad
+            'Uso residencial': 'Residential use',
+            'Permitido': 'Allowed',
+            'Solo mediante fideicomiso': 'Only through a bank trust',
+            'Uso no residencial': 'Non-residential use',
+            'Compra directa': 'Direct purchase',
+            'Trámite ante la SRE': 'SRE filing',
+            'Permiso previo': 'Prior permit',
+            'Aviso (solo uso no residencial)': 'Notice (non-residential use only)',
+            'Negocios no residenciales': 'Non-residential business',
+            'Aplica a inmuebles en Zona Restringida y a sociedades mexicanas que admiten socios extranjeros. El fideicomiso admite uso residencial y no residencial. El aviso a la SRE se presenta dentro de los 60 días hábiles siguientes a la compra y es distinto de la inscripción en el RNIE. Rentar una vivienda puede considerarse uso residencial; consulte su caso antes de comprar.': 'Applies to property in the Restricted Zone and to Mexican companies that admit foreign partners. A bank trust allows both residential and non-residential use. The SRE notice is filed within 60 business days after the purchase and is separate from registration with the RNIE. Renting out a home may count as residential use; seek advice on your case before buying.',
+            'Cálculo orientativo con porcentajes y costos fijos de referencia. No incluye ISR ni IVA, no es una cotización y no sustituye la asesoría fiscal o notarial.': 'Indicative calculation using fixed reference rates and costs. It does not include income tax (ISR) or VAT (IVA), is not a quote, and does not replace tax or notarial advice.',
+            'Visor ilustrativo. No sustituye un levantamiento topográfico ni la consulta de las capas oficiales.': 'Illustrative viewer. It does not replace a topographic survey or a check of the official layers.',
+            'Matriz orientativa. Los permisos aplicables dependen de cada proyecto y los determina la autoridad ambiental.': 'Indicative matrix. The permits that apply depend on each project and are determined by the environmental authority.',
+            'Proyección orientativa basada en los valores que usted elige. No garantiza ingresos ni rendimientos.': 'Indicative projection based on the values you choose. It does not guarantee income or returns.',
+            'Responsable': 'Data controller',
+            'Cavieses y Asociados, con sede en Baja California Sur, México, es responsable del uso y la protección de los datos personales que usted nos comparte. Contacto: gcavieses@gmail.com.': 'Cavieses y Asociados, based in Baja California Sur, Mexico, is responsible for the use and protection of the personal data you share with us. Contact: gcavieses@gmail.com.',
+            'Datos que recibimos': 'Data we receive',
+            'Los que usted decide enviarnos por WhatsApp o correo: nombre, datos de contacto y el contenido de su consulta. En la postulación a la red profesional, también especialidad, modalidad de trabajo y enlace a LinkedIn o portafolio.': 'Those you choose to send us by WhatsApp or email: name, contact details, and the content of your inquiry. For applications to the professional network, also your specialty, work arrangement, and LinkedIn or portfolio link.',
+            'Para qué los usamos': 'How we use it',
+            'Para responder su consulta, preparar los servicios que solicite y evaluar su postulación. No los usamos con fines publicitarios sin su consentimiento.': 'To answer your inquiry, prepare the services you request, and evaluate your application. We do not use it for advertising without your consent.',
+            'Este sitio web': 'This website',
+            'El formulario no guarda sus datos en el sitio: abre WhatsApp con el mensaje preparado y usted decide si lo envía. El alojamiento (GitHub Pages) y los proveedores de tipografías y estilos (Google Fonts y Tailwind) pueden recibir datos técnicos, como su dirección IP. WhatsApp aplica su propia política de privacidad.': 'The form does not store your data on the site: it opens WhatsApp with the message ready, and you decide whether to send it. The hosting service (GitHub Pages) and the font and style providers (Google Fonts and Tailwind) may receive technical data, such as your IP address. WhatsApp applies its own privacy policy.',
+            'Con quién los compartimos': 'Who we share it with',
+            'Solo con quienes deban intervenir en el servicio que usted solicite, como notarías, bancos o autoridades, y conforme a la ley.': 'Only with those who need to take part in the service you request, such as notaries, banks, or authorities, and as the law allows.',
+            'Sus derechos': 'Your rights',
+            'Puede solicitar acceso, rectificación, cancelación u oposición (derechos ARCO), o retirar su consentimiento, escribiendo a gcavieses@gmail.com. Indique su nombre, el derecho que desea ejercer y un medio para responderle.': 'You may request access, rectification, cancellation, or objection (ARCO rights), or withdraw your consent, by writing to gcavieses@gmail.com. Include your name, the right you wish to exercise, and a way to reply to you.',
+            'Cambios a este aviso': 'Changes to this notice',
+            'Publicaremos cualquier cambio en esta misma página. Última actualización: 31 de diciembre de 2026.': 'We will post any changes on this page. Last updated: December 31, 2026.',
+            'Aviso de Privacidad': 'Privacy Notice',
+            'Al postularse, usted acepta que usemos sus datos para evaluar su solicitud.': 'By applying, you agree that we may use your data to evaluate your application.',
             // Menú y etiquetas accesibles
             'Navegación principal': 'Main navigation', 'Menú': 'Menu', 'Inicio': 'Home', 'Impuestos': 'Tax', 'Turismo': 'Tourism',
             'Clientes': 'Clients', 'Certificados': 'Certificates', 'Contacto': 'Contact', 'Legal y Fideicomisos': 'Legal & Trusts',
@@ -947,11 +1002,11 @@
             'Coworking y Red': 'Coworking & Network', 'Trabajos y Certificados': 'Work & Certificates', 'Contacto Global': 'Global Contact',
             'Acceder a Sala de Clientes': 'Enter Client Room',
             // Inicio
-            'Bóveda Documental AES-256': 'AES-256 Document Vault', 'Certificados Verificables': 'Verifiable Certificates',
+            'Seguimiento Documental': 'Document Tracking', 'Certificados Verificables': 'Verifiable Certificates',
             '01 • División Jurídica': '01 • Legal Division',
             'Fideicomiso en Zona Restringida (SRE/RNIE), Due Diligence interactivo y biblioteca de contratos CLM bilingües.': 'Restricted Zone bank trust (SRE/RNIE), interactive due diligence, and a library of bilingual CLM contracts.',
             '02 • Economía y Fiscal': '02 • Economics & Tax',
-            'Simulador de costos de cierre en BCS (ISABI, ISR, IVA, notaría) USD/MXN y comparador Fideicomiso vs. S. de R.L.': 'BCS closing cost simulator in USD/MXN (ISABI transfer tax, ISR income tax, IVA/VAT, notary fees) and bank trust vs. S. de R.L. comparison.',
+            'Simulador de costos de cierre en BCS (ISABI, notaría, constitución) USD/MXN y comparador Fideicomiso vs. S. de R.L.': 'BCS closing cost simulator in USD/MXN (ISABI transfer tax, notary fees, setup costs) and bank trust vs. S. de R.L. comparison.',
             '03 • Ingeniería Geoespacial': '03 • Geospatial Engineering', 'GIS y Topografía UTM 12N': 'GIS & UTM 12N Surveying',
             'Visor interactivo con capas ZOFEMAT, ANP, PDU y Ejidos/PHINA, lectura de coordenadas en vivo y descarga GeoJSON.': 'Interactive viewer with ZOFEMAT (federal coastal zone), ANP (protected areas), PDU (urban plan) and ejido/PHINA layers, live coordinate readout, and GeoJSON download.',
             '04 • Normativa Ambiental': '04 • Environmental Regulation', 'Impacto Ambiental (ESG)': 'Environmental Impact (ESG)',
@@ -959,8 +1014,8 @@
             '05 • Hospitalidad': '05 • Hospitality', 'Negocios Turísticos': 'Tourism Business',
             'Estudio ROI con ADR, RevPAR, ocupación estacional, NOI y checklist regulatorio RNT / ISH en BCS.': 'ROI study with ADR, RevPAR, seasonal occupancy, NOI, and the RNT (tourism registry) / ISH (lodging tax) regulatory checklist for BCS.',
             '06 • Área Privada': '06 • Private Area', '07 • Colaboración': '07 • Collaboration', '08 • Validación': '08 • Validation',
-            '09 • Mesa Internacional': '09 • International Desk', 'Contacto & Arquitectura': 'Contact & Architecture',
-            'Atención directa México (+52 612 176 9147) y Europa (+46 72 848 44 63), correo corporativo y plano técnico FastAPI.': 'Direct support in Mexico (+52 612 176 9147) and Europe (+46 72 848 44 63), corporate email, and FastAPI technical blueprint.',
+            '09 • Mesa Internacional': '09 • International Desk',
+            'Atención directa por WhatsApp en México (+52 612 176 9147) y Europa (+46 72 848 44 63), o por correo corporativo.': 'Direct support by WhatsApp in Mexico (+52 612 176 9147) and Europe (+46 72 848 44 63), or by corporate email.',
             // Legal
             'División Jurídica • Zona Restringida & CLM': 'Legal Division • Restricted Zone & CLM',
             'Gestión integral de fideicomisos bancarios para extranjeros, Due Diligence inmobiliario y contratos con trazabilidad jurídica.': 'End-to-end management of bank trusts for foreign buyers, real estate due diligence, and legally traceable contracts.',
@@ -989,9 +1044,8 @@
             'ISABI estimado (2.5%)': 'Estimated ISABI transfer tax (2.5%)', 'Honorarios Notariales y RPP': 'Notary and Public Registry Fees',
             'Constitución Fideicomiso / SRE': 'Trust Setup / SRE', 'Constitución S. de R.L.': 'S. de R.L. Incorporation',
             'Total Estimado (USD)': 'Estimated Total (USD)', 'Equivalente MXN (TC {fx})': 'MXN Equivalent (FX rate {fx})',
-            'Uso ideal': 'Best for', 'Residencial / Playa': 'Residential / Beachfront', 'Negocios / Rentas': 'Business / Rentals', 'Desarrollos / Socios': 'Developments / Partners',
+            'Uso ideal': 'Best for', 'Residencial / Playa': 'Residential / Beachfront', 'Desarrollos / Socios': 'Developments / Partners',
             'Plazo': 'Term', '50 años renovables': '50 years, renewable', 'Indefinido': 'Indefinite',
-            'Permiso SRE': 'SRE Permit', 'Requerido': 'Required', 'Aviso RNIE': 'RNIE notice',
             'Costo anual': 'Annual cost', 'Cuota bancaria': 'Bank fee', 'Contabilidad mensual': 'Monthly accounting', 'Contabilidad + comisario': 'Accounting + statutory auditor',
             // GIS
             'Ingeniería Geoespacial • EPSG:32612': 'Geospatial Engineering • EPSG:32612', 'GIS y Topografía UTM': 'GIS & UTM Surveying',
@@ -1019,10 +1073,6 @@
             'MÉXICO • BAJA CALIFORNIA SUR': 'MEXICO • BAJA CALIFORNIA SUR', 'EUROPA • INTERNATIONAL DESK': 'EUROPE • INTERNATIONAL DESK',
             'Abrir WhatsApp México': 'Open WhatsApp Mexico', 'Abrir WhatsApp Europa': 'Open WhatsApp Europe',
             'Correo Corporativo': 'Corporate Email', 'Copiar Correo': 'Copy Email', '¡Copiado!': 'Copied!',
-            'Arquitectura Python (FastAPI) & GitHub Repo Blueprint': 'Python Architecture (FastAPI) & GitHub Repo Blueprint', 'Ver estructura ↓': 'View structure ↓',
-            '# Fideicomisos, CLM, Due Diligence API': '# Trusts, CLM, Due Diligence API', '# Simulador fiscal USD/MXN': '# USD/MXN tax simulator',
-            '# Matriz SEMARNAT / ASEA / CONAGUA': '# SEMARNAT / ASEA / CONAGUA matrix', '# Sala de Clientes VDR (RBAC + AES-256)': '# Client Room VDR (RBAC + AES-256)',
-            '# Emisión y validación CV/LinkedIn': '# CV/LinkedIn issuance and validation', '# Esta interfaz SPA conectada': '# This connected SPA interface',
             'Baja California Sur, México • Europa Desk • gcavieses@gmail.com': 'Baja California Sur, Mexico • Europe Desk • gcavieses@gmail.com',
             // Mensajes de WhatsApp
             'Hola Cavieses y Asociados, quiero una corrida fiscal formal para una propiedad en BCS.': 'Hello Cavieses y Asociados, I would like a formal tax projection for a property in BCS.',
@@ -1061,7 +1111,7 @@
             'Hola Cavieses y Asociados — Postulación Red de Coworking': 'Hello Cavieses y Asociados — Coworking Network Application',
             'Nombre': 'Name', 'Especialidad': 'Specialty', 'Modalidad': 'Work arrangement', 'Portafolio/LinkedIn': 'Portfolio/LinkedIn',
             // Portafolio y certificados
-            'VALIDADOR OFICIAL • CV / LINKEDIN': 'OFFICIAL VALIDATOR • CV / LINKEDIN', 'IDs demo:': 'Demo IDs:',
+            'VERIFICADOR • CV / LINKEDIN': 'VERIFIER • CV / LINKEDIN', 'IDs demo:': 'Demo IDs:',
             'Ingresa código (ej. CA-CERT-2026-01)': 'Enter code (e.g. CA-CERT-2026-01)', 'Todos': 'All',
             'LEGAL / FIDEICOMISO': 'LEGAL / TRUST', 'Fideicomiso Costero Bahía de La Paz': 'Bay of La Paz Coastal Trust', 'Cierre en 28 días • $1.8M USD': 'Closed in 28 days • $1.8M USD',
             'Estructuración completa en Zona Restringida, KYC bancario, permiso SRE e inscripción RNIE para inversionista europeo.': 'Full Restricted Zone structuring, bank KYC, SRE permit, and RNIE registration for a European investor.',
@@ -1224,9 +1274,11 @@
         }
         function renderHoldingTable() {
             const rows = [
-                ['Uso ideal', 'Residencial / Playa', 'Negocios / Rentas', 'Desarrollos / Socios'],
+                ['Uso ideal', 'Residencial / Playa', 'Negocios no residenciales', 'Desarrollos / Socios'],
                 ['Plazo', '50 años renovables', 'Indefinido', 'Indefinido'],
-                ['Permiso SRE', 'Requerido', 'Aviso RNIE', 'Aviso RNIE'],
+                ['Uso residencial', 'Permitido', 'Solo mediante fideicomiso', 'Solo mediante fideicomiso'],
+                ['Uso no residencial', 'Permitido', 'Compra directa', 'Compra directa'],
+                ['Trámite ante la SRE', 'Permiso previo', 'Aviso (solo uso no residencial)', 'Aviso (solo uso no residencial)'],
                 ['Costo anual', 'Cuota bancaria', 'Contabilidad mensual', 'Contabilidad + comisario']
             ];
             document.getElementById('holding-table-body').innerHTML = rows.map(r => `
