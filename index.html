@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavieses y Asociados | BCS Nexus Global</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0F172A',       // Fondo principal sobrio
+                        surface: '#162032',    // Superficie secundaria
+                        panel: '#1E293B',      // Bloques de contenido
+                        borderline: '#334155', // Bordes discretos
+                        brass: '#C5A059',      // Acento sobrio (latón / bronce)
+                        brassHover: '#B08D46',
+                        steel: '#3B6EA5',      // Azul acero institucional
+                        steelHover: '#2E5887',
+                        verified: '#2E7D5B'    // Verde institucional
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F1F5F9;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        /* Bloque puramente informativo (sin aspecto de botón) */
+        .content-panel {
+            background: #162032;
+            border: 1px solid #263548;
+            border-radius: 0.5rem;
+        }
+        /* Tarjeta interactiva que SÍ lleva a otra página */
+        .module-link-card {
+            background: #1E293B;
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+            cursor: pointer;
+        }
+        .module-link-card:hover {
+            border-color: #C5A059;
+            background: #243247;
+            transform: translateY(-2px);
+        }
+        .module-link-card:active {
+            transform: translateY(0);
+        }
+        /* Botones de acción primaria */
+        .btn-primary {
+            background-color: #C5A059;
+            color: #0F172A;
+            font-weight: 700;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s ease;
+        }
+        .btn-primary:hover {
+            background-color: #B08D46;
+        }
+        /* Botones de acción secundaria */
+        .btn-secondary {
+            background-color: transparent;
+            color: #E2E8F0;
+            border: 1px solid #475569;
+            font-weight: 600;
+            border-radius: 0.375rem;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+        .btn-secondary:hover {
+            border-color: #C5A059;
+            color: #C5A059;
+            background-color: rgba(197, 160, 89, 0.06);
+        }
+        /* Botones de navegación superior */
+        .nav-btn {
+            border-bottom: 2px solid transparent;
+            border-radius: 0;
+        }
+        .nav-btn.active {
+            color: #C5A059;
+            border-bottom-color: #C5A059;
+        }
+        .view-section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .view-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .wa-float-menu {
+            display: none;
+        }
+        .wa-float-menu.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+        input[type="range"] {
+            accent-color: #C5A059;
+        }
+    </style>
+</head>
+<body class="bg-navy text-slate-100 min-h-screen flex flex-col">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left shrink-0">
+                <div class="w-10 h-10 rounded-md bg-surface border border-brass flex items-center justify-center">
+                    <span class="font-bold text-sm tracking-tight text-brass">CA</span>
+                </div>
+                <div class="leading-tight">
+                    <div class="text-sm sm:text-base font-bold tracking-wide text-slate-100 uppercase">Cavieses y Asociados</div>
+                    <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400">BCS Nexus Global</div>
+                </div>
+            </button>
+
+            <!-- Desktop Multi-View Nav -->
+            <nav class="hidden xl:flex items-center gap-1 text-xs font-medium text-slate-300 h-full" aria-label="Navegación principal">
+                <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn active h-full px-2.5 hover:text-brass transition" data-i18n="nav_home">Inicio</button>
+                <button type="button" data-nav="legal" onclick="navigateTo('legal')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_legal">Legal</button>
+                <button type="button" data-nav="tax" onclick="navigateTo('tax')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_tax">Impuestos</button>
+                <button type="button" data-nav="gis" onclick="navigateTo('gis')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_gis">GIS / UTM</button>
+                <button type="button" data-nav="esg" onclick="navigateTo('esg')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_esg">ESG</button>
+                <button type="button" data-nav="tourism" onclick="navigateTo('tourism')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_tourism">Turismo</button>
+                <button type="button" data-nav="clients" onclick="navigateTo('clients')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_clients">Sala Clientes</button>
+                <button type="button" data-nav="coworking" onclick="navigateTo('coworking')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_coworking">Coworking</button>
+                <button type="button" data-nav="portfolio" onclick="navigateTo('portfolio')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_portfolio">Certificados</button>
+                <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-btn h-full px-2.5 hover:text-brass transition" data-i18n="nav_contact">Contacto</button>
+            </nav>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="flex items-center bg-surface border border-borderline rounded p-0.5 text-[11px] font-semibold">
+                    <button type="button" id="lang-es" onclick="setLang('es')" class="px-2.5 py-1 rounded-sm bg-brass text-navy transition">ES</button>
+                    <button type="button" id="lang-en" onclick="setLang('en')" class="px-2.5 py-1 rounded-sm text-slate-300 hover:text-white transition">EN</button>
+                </div>
+                <button type="button" onclick="navigateTo('contact')" class="hidden sm:inline-flex items-center px-4 py-2 btn-primary text-xs" data-i18n="nav_cta">Consulta Global</button>
+                <button type="button" onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded bg-surface border border-borderline text-slate-200 hover:border-brass" aria-label="Menú">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-surface border-t border-borderline px-4 py-4 space-y-1">
+            <button type="button" onclick="navigateTo('home'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-white hover:bg-panel">Inicio</button>
+            <button type="button" onclick="navigateTo('legal'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-slate-200 hover:bg-panel">Legal y Fideicomisos</button>
+            <button type="button" onclick="navigateTo('tax'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-slate-200 hover:bg-panel">Impuestos y Economía</button>
+            <button type="button" onclick="navigateTo('gis'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-slate-200 hover:bg-panel">GIS / UTM 12N</button>
+            <button type="button" onclick="navigateTo('esg'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-slate-200 hover:bg-panel">Impacto Ambiental</button>
+            <button type="button" onclick="navigateTo('tourism'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-slate-200 hover:bg-panel">Turismo</button>
+            <button type="button" onclick="navigateTo('clients'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-brass hover:bg-panel">Sala de Clientes</button>
+            <button type="button" onclick="navigateTo('coworking'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-slate-200 hover:bg-panel">Coworking y Red</button>
+            <button type="button" onclick="navigateTo('portfolio'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-medium text-slate-200 hover:bg-panel">Trabajos y Certificados</button>
+            <button type="button" onclick="navigateTo('contact'); toggleMobileMenu(false)" class="w-full text-left px-4 py-2.5 rounded text-sm font-bold text-navy bg-brass mt-2">Contacto Global</button>
+        </div>
+    </header>
+
+    <main class="flex-1">
+
+        <!-- VIEW 1: INICIO (HOME PORTAL) -->
+        <section id="view-home" class="view-section active">
+            <!-- Hero -->
+            <div class="border-b border-borderline bg-gradient-to-b from-surface to-navy">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+                    <div class="max-w-4xl">
+                        <div class="inline-block px-3 py-1 rounded-sm bg-panel border border-borderline text-brass text-xs font-mono uppercase tracking-wider mb-6">
+                            <span data-i18n="hero_badge">Asesoría Legal • Economía • Ingeniería Geoespacial</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 leading-tight mb-6" data-i18n="hero_title">
+                            Ingeniería Legal, Fiscal y Geoespacial para <span class="text-brass">Inversión Global en BCS</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-10" data-i18n="hero_sub">
+                            Plataforma ejecutiva de Cavieses y Asociados para inversionistas extranjeros en Baja California Sur. Blindaje jurídico en Zona Restringida, ingeniería fiscal USD/MXN, topografía UTM Zona 12N, cumplimiento ambiental y desarrollo de negocios turísticos.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="button" onclick="navigateTo('clients')" class="px-6 py-3 btn-primary text-sm" data-i18n="hero_btn1">Explorar Sala de Clientes</button>
+                            <button type="button" onclick="navigateTo('contact')" class="px-6 py-3 btn-secondary text-sm" data-i18n="hero_btn2">Contacto México &amp; Europa</button>
+                        </div>
+                    </div>
+
+                    <!-- Trust KPIs (Bloques puramente informativos, sin aspecto de botón) -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 pt-10 border-t border-borderline/60">
+                        <div class="content-panel p-5">
+                            <div class="font-mono text-xl sm:text-2xl font-semibold text-slate-100">UTM 12N</div>
+                            <div class="text-xs text-slate-400 mt-1">EPSG:32612 • Baja California Sur</div>
+                        </div>
+                        <div class="content-panel p-5">
+                            <div class="font-mono text-xl sm:text-2xl font-semibold text-slate-100">MX / EU</div>
+                            <div class="text-xs text-slate-400 mt-1" data-i18n="kpi_eu">Atención Directa Internacional</div>
+                        </div>
+                        <div class="content-panel p-5">
+                            <div class="font-mono text-xl sm:text-2xl font-semibold text-slate-100">VDR</div>
+                            <div class="text-xs text-slate-400 mt-1">Bóveda Documental AES-256</div>
+                        </div>
+                        <div class="content-panel p-5">
+                            <div class="font-mono text-xl sm:text-2xl font-semibold text-slate-100">CV / ID</div>
+                            <div class="text-xs text-slate-400 mt-1">Certificados Verificables</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Divisions Grid (Tarjetas con barra inferior de botón explícito) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+                <div class="max-w-2xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2" data-i18n="home_mod_tag">Ecosistema Integrado</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 tracking-tight mb-2" data-i18n="home_mod_title">Áreas de Práctica Conectadas</h2>
+                    <p class="text-slate-400 text-sm sm:text-base" data-i18n="home_mod_sub">Seleccione un módulo para acceder a sus simuladores, matrices regulatorias y herramientas de seguimiento.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Legal -->
+                    <button type="button" onclick="navigateTo('legal')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">01 • División Jurídica</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">Legal y Fideicomisos</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">Fideicomiso en Zona Restringida (SRE/RNIE), Due Diligence interactivo y biblioteca de contratos CLM bilingües.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
+                            <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- Tax -->
+                    <button type="button" onclick="navigateTo('tax')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">02 • Economía y Fiscal</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">Impuestos y Economía</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">Simulador de costos de cierre en BCS (ISABI, ISR, IVA, notaría) USD/MXN y comparador Fideicomiso vs. S. de R.L.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
+                            <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- GIS -->
+                    <button type="button" onclick="navigateTo('gis')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">03 • Ingeniería Geoespacial</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">GIS y Topografía UTM 12N</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">Visor interactivo con capas ZOFEMAT, ANP, PDU y Ejidos/PHINA, lectura de coordenadas en vivo y descarga GeoJSON.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
+                            <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- ESG -->
+                    <button type="button" onclick="navigateTo('esg')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">04 • Normativa Ambiental</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">Impacto Ambiental (ESG)</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">Matriz normativa SEMARNAT / ASEA / CONAGUA con estimación de trámites (MIA, DTU) según tipo de suelo.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
+                            <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- Tourism -->
+                    <button type="button" onclick="navigateTo('tourism')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">05 • Hospitalidad</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">Negocios Turísticos</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">Estudio ROI con ADR, RevPAR, ocupación estacional, NOI y checklist regulatorio RNT / ISH en BCS.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
+                            <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- Sala de Clientes -->
+                    <button type="button" onclick="navigateTo('clients')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-brass uppercase mb-3">06 • Área Privada</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2" data-i18n="card_clients_t">Sala de Clientes</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="card_clients_d">Área privada de seguimiento por expediente con barra de avance, bóveda documental segura y bitácora de hitos.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-brass text-navy text-xs font-bold flex items-center justify-between">
+                            <span>Acceder a Sala de Clientes</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- Coworking y Red -->
+                    <button type="button" onclick="navigateTo('coworking')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">07 • Colaboración</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2" data-i18n="card_cowork_t">Coworking y Red Profesional</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="card_cowork_d">Espacio para abogados, topógrafos, arquitectos y economistas externos con postulación directa a proyectos.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
+                            <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- Trabajos y Certificados -->
+                    <button type="button" onclick="navigateTo('portfolio')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">08 • Validación</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2" data-i18n="card_port_t">Trabajos y Certificados CV</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="card_port_d">Portafolio filtrable de casos completados y verificador oficial de constancias de colaboración para CV y LinkedIn.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-surface border-t border-borderline text-xs font-semibold text-brass flex items-center justify-between">
+                            <span data-i18n="open_mod">Ingresar al módulo</span><span>→</span>
+                        </div>
+                    </button>
+
+                    <!-- Contact -->
+                    <button type="button" onclick="navigateTo('contact')" class="module-link-card text-left flex flex-col justify-between overflow-hidden">
+                        <div class="p-6">
+                            <div class="text-xs font-mono text-slate-400 uppercase mb-3">09 • Mesa Internacional</div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">Contacto &amp; Arquitectura</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">Atención directa México (+52 612 176 9147) y Europa (+46 72 848 44 63), correo corporativo y plano técnico FastAPI.</p>
+                        </div>
+                        <div class="px-6 py-3 bg-steel text-white text-xs font-semibold flex items-center justify-between">
+                            <span data-i18n="open_contact">Contactar ahora</span><span>→</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: LEGAL Y FIDEICOMISOS -->
+        <section id="view-legal" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2">División Jurídica • Zona Restringida &amp; CLM</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Legal y Fideicomisos</h2>
+                    <p class="text-slate-300 text-base">Gestión integral de fideicomisos bancarios para extranjeros, Due Diligence inmobiliario y contratos con trazabilidad jurídica.</p>
+                </div>
+
+                <!-- Trust Timeline -->
+                <div class="content-panel p-6 sm:p-8 mb-8">
+                    <h3 class="text-lg font-bold text-white mb-5">Flujo de Fideicomiso en Zona Restringida</h3>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                        <button type="button" onclick="setTrustStep(0)" class="trust-step-btn p-3.5 rounded bg-brass text-navy font-bold text-left text-xs sm:text-sm transition">01. KYC &amp; Oferta</button>
+                        <button type="button" onclick="setTrustStep(1)" class="trust-step-btn p-3.5 rounded bg-navy border border-borderline text-slate-300 font-semibold text-left text-xs sm:text-sm hover:border-brass transition">02. Permiso SRE</button>
+                        <button type="button" onclick="setTrustStep(2)" class="trust-step-btn p-3.5 rounded bg-navy border border-borderline text-slate-300 font-semibold text-left text-xs sm:text-sm hover:border-brass transition">03. Firma Notarial</button>
+                        <button type="button" onclick="setTrustStep(3)" class="trust-step-btn p-3.5 rounded bg-navy border border-borderline text-slate-300 font-semibold text-left text-xs sm:text-sm hover:border-brass transition">04. Registro RNIE</button>
+                    </div>
+                    <div id="trust-step-detail" class="p-5 rounded bg-navy border border-borderline text-sm text-slate-200 leading-relaxed"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="content-panel p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-white">Checklist Due Diligence</h3>
+                            <span id="dd-pct" class="font-mono text-brass font-semibold text-base">0%</span>
+                        </div>
+                        <div class="w-full h-2 rounded bg-navy overflow-hidden mb-6 border border-borderline">
+                            <div id="dd-bar" class="h-full bg-brass transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div id="dd-list" class="space-y-2.5"></div>
+                    </div>
+
+                    <div class="content-panel p-6 sm:p-8">
+                        <h3 class="text-lg font-bold text-white mb-5">Biblioteca de Contratos CLM</h3>
+                        <div id="clm-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: IMPUESTOS Y ECONOMÍA -->
+        <section id="view-tax" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2">Economía y Fiscal • USD / MXN</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Impuestos y Economía</h2>
+                    <p class="text-slate-300 text-base">Estimador orientativo de costos de cierre inmobiliario en Baja California Sur y comparador de estructuras jurídicas para inversión extranjera.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="content-panel p-6 sm:p-8 space-y-5">
+                        <h3 class="text-lg font-bold text-white">Simulador de Costos de Cierre (BCS)</h3>
+                        <div>
+                            <label class="flex justify-between text-sm text-slate-300 mb-2"><span>Valor de Propiedad (USD)</span><span id="tax-val-lbl" class="font-mono text-brass font-semibold">$500,000</span></label>
+                            <input id="tax-val" type="range" min="150000" max="5000000" step="25000" value="500000" oninput="updateTaxCalc()" class="w-full">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1.5">Tipo de Cambio (MXN/USD)</label>
+                                <input id="tax-fx" type="number" value="20" min="15" max="25" step="0.5" oninput="updateTaxCalc()" class="w-full px-3.5 py-2.5 rounded bg-navy border border-borderline text-white font-mono text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1.5">Tipo de Operación</label>
+                                <select id="tax-type" onchange="updateTaxCalc()" class="w-full px-3.5 py-2.5 rounded bg-navy border border-borderline text-white text-sm">
+                                    <option value="trust">Fideicomiso Bancario</option>
+                                    <option value="corp">Sociedad (S. de R.L.)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-panel p-6 sm:p-8 flex flex-col justify-between">
+                        <div id="tax-results" class="space-y-3 text-sm"></div>
+                        <button type="button" onclick="openWhatsApp('mx', 'Hola Cavieses y Asociados, quiero una corrida fiscal formal para una propiedad en BCS.')" class="mt-6 w-full py-3 btn-primary text-sm">Solicitar Corrida Fiscal Formal</button>
+                    </div>
+                </div>
+
+                <div class="content-panel p-6 sm:p-8 overflow-x-auto">
+                    <h3 class="text-lg font-bold text-white mb-5">Comparador de Estructuras de Tenencia</h3>
+                    <table class="w-full text-left text-sm min-w-[600px]">
+                        <thead>
+                            <tr class="border-b border-borderline text-xs font-mono text-slate-400 uppercase">
+                                <th class="pb-3">Criterio</th>
+                                <th class="pb-3 text-brass">Fideicomiso Bancario</th>
+                                <th class="pb-3 text-slate-200">S. de R.L.</th>
+                                <th class="pb-3 text-slate-200">S.A. de C.V.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="holding-table-body" class="divide-y divide-borderline/60 text-slate-300"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: GIS / TOPOGRAFÍA UTM 12N -->
+        <section id="view-gis" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2">Ingeniería Geoespacial • EPSG:32612</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">GIS y Topografía UTM</h2>
+                    <p class="text-slate-300 text-base">Visor conceptual de delimitación de predios en Baja California Sur con superposición de capas federales y exportación GeoJSON.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 content-panel p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+                            <span class="text-slate-300 font-semibold">VISOR ACTIVO: UTM 12N (WGS84)</span>
+                            <span id="gis-coords" class="text-brass">X: 548,210 m E | Y: 2,894,520 m N</span>
+                        </div>
+                        <svg id="gis-svg" viewBox="0 0 600 340" class="w-full h-72 sm:h-96 rounded bg-[#0B1220] border border-borderline cursor-crosshair" onmousemove="updateGisCoords(event)">
+                            <defs>
+                                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+                                </pattern>
+                            </defs>
+                            <rect width="600" height="340" fill="url(#grid)"/>
+                            <path id="layer-zofemat" d="M0,250 Q180,220 350,260 T600,235 L600,340 L0,340 Z" fill="rgba(59,110,165,0.28)" stroke="#3B6EA5" stroke-width="2"/>
+                            <polygon id="layer-anp" points="360,40 550,60 520,190 340,170" fill="rgba(46,125,91,0.22)" stroke="#2E7D5B" stroke-width="2" stroke-dasharray="6,4"/>
+                            <rect id="layer-pdu" x="60" y="60" width="210" height="145" rx="4" fill="rgba(197,160,89,0.1)" stroke="#C5A059" stroke-width="1.5"/>
+                            <polygon id="layer-ejido" points="190,110 330,90 355,220 205,235" fill="rgba(148,163,184,0.14)" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4,4"/>
+                            <polygon points="110,120 240,105 260,210 120,220" fill="rgba(197,160,89,0.28)" stroke="#C5A059" stroke-width="2.5"/>
+                            <text x="155" y="168" fill="#F8FAFC" font-family="monospace" font-size="11" font-weight="bold">PREDIO 4.28 Ha</text>
+                        </svg>
+                    </div>
+
+                    <div class="content-panel p-6 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="text-base font-bold text-white mb-4">Capas Oficiales</h3>
+                            <div class="space-y-2.5 text-sm">
+                                <label class="flex items-center justify-between p-3 rounded bg-navy border border-borderline cursor-pointer">
+                                    <span class="text-slate-200 font-medium">ZOFEMAT (20m)</span>
+                                    <input type="checkbox" checked onchange="toggleLayer('layer-zofemat', this.checked)" class="accent-[#3B6EA5]">
+                                </label>
+                                <label class="flex items-center justify-between p-3 rounded bg-navy border border-borderline cursor-pointer">
+                                    <span class="text-slate-200 font-medium">ANP Protegida</span>
+                                    <input type="checkbox" checked onchange="toggleLayer('layer-anp', this.checked)" class="accent-[#2E7D5B]">
+                                </label>
+                                <label class="flex items-center justify-between p-3 rounded bg-navy border border-borderline cursor-pointer">
+                                    <span class="text-slate-200 font-medium">PDU Urbano</span>
+                                    <input type="checkbox" checked onchange="toggleLayer('layer-pdu', this.checked)" class="accent-[#C5A059]">
+                                </label>
+                                <label class="flex items-center justify-between p-3 rounded bg-navy border border-borderline cursor-pointer">
+                                    <span class="text-slate-200 font-medium">Ejido / PHINA</span>
+                                    <input type="checkbox" checked onchange="toggleLayer('layer-ejido', this.checked)" class="accent-slate-400">
+                                </label>
+                            </div>
+                        </div>
+                        <button type="button" onclick="downloadGeoJSON()" class="w-full py-3 btn-primary text-sm">Descargar Ficha GeoJSON</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: IMPACTO AMBIENTAL (ESG) -->
+        <section id="view-esg" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2">Normativa Ambiental • SEMARNAT / ASEA / CONAGUA</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Impacto Ambiental (ESG)</h2>
+                    <p class="text-slate-300 text-base">Selecciona la ubicación y escala del proyecto para visualizar la matriz de permisos ambientales requeridos en Baja California Sur.</p>
+                </div>
+
+                <div class="content-panel p-6 sm:p-8 mb-6 flex flex-col sm:flex-row gap-4">
+                    <select id="esg-zone" onchange="renderEsg()" class="flex-1 px-4 py-3 rounded bg-navy border border-borderline text-white text-sm">
+                        <option value="coastal">Frente de Playa / ZOFEMAT</option>
+                        <option value="anp">Colindancia con ANP</option>
+                        <option value="urban">Zona Urbana / PDU</option>
+                    </select>
+                    <select id="esg-scale" onchange="renderEsg()" class="flex-1 px-4 py-3 rounded bg-navy border border-borderline text-white text-sm">
+                        <option value="res">Residencial Unifamiliar</option>
+                        <option value="boutique">Hotel Boutique / Glamping</option>
+                        <option value="master">Master Plan / Desarrollo Mixto</option>
+                    </select>
+                </div>
+                <div id="esg-matrix" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- VIEW 6: DESARROLLO DE NEGOCIOS TURÍSTICOS -->
+        <section id="view-tourism" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2">Hospitalidad y Turismo</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Desarrollo de Negocios Turísticos</h2>
+                    <p class="text-slate-300 text-base">Simulador financiero de hospitalidad (ADR, RevPAR, ocupación estacional y NOI) ajustado a destinos clave de Baja California Sur.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button type="button" onclick="setTourPreset(280,62,12)" class="btn-secondary px-4 py-2 text-xs">La Paz</button>
+                    <button type="button" onclick="setTourPreset(520,72,20)" class="btn-secondary px-4 py-2 text-xs">Los Cabos</button>
+                    <button type="button" onclick="setTourPreset(240,58,10)" class="btn-secondary px-4 py-2 text-xs">Loreto</button>
+                    <button type="button" onclick="setTourPreset(310,60,8)" class="btn-secondary px-4 py-2 text-xs">Todos Santos</button>
+                    <button type="button" onclick="setTourPreset(195,54,6)" class="btn-secondary px-4 py-2 text-xs">San Juanico</button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="content-panel p-6 sm:p-8 space-y-5">
+                        <div>
+                            <label class="flex justify-between text-sm text-slate-300 mb-2"><span>Tarifa Diaria Promedio (ADR USD)</span><span id="tour-adr-lbl" class="font-mono text-brass font-semibold">$280</span></label>
+                            <input id="tour-adr" type="range" min="100" max="1000" step="10" value="280" oninput="updateTourCalc()" class="w-full">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-sm text-slate-300 mb-2"><span>Ocupación Anual (%)</span><span id="tour-occ-lbl" class="font-mono text-brass font-semibold">62%</span></label>
+                            <input id="tour-occ" type="range" min="25" max="90" step="1" value="62" oninput="updateTourCalc()" class="w-full">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-sm text-slate-300 mb-2"><span>Número de Llaves / Unidades</span><span id="tour-units-lbl" class="font-mono text-white font-semibold">12</span></label>
+                            <input id="tour-units" type="range" min="1" max="60" step="1" value="12" oninput="updateTourCalc()" class="w-full">
+                        </div>
+                        <label class="flex items-center gap-3 text-sm text-slate-300 cursor-pointer pt-2">
+                            <input id="tour-ota" type="checkbox" checked onchange="updateTourCalc()" class="accent-[#C5A059]">
+                            <span>Descontar comisión OTAs (Airbnb / Booking 16%)</span>
+                        </label>
+                    </div>
+                    <div class="content-panel p-6 sm:p-8 grid grid-cols-2 gap-4 content-center" id="tour-results"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 7: CONTACTO GLOBAL Y ARQUITECTURA PYTHON/GITHUB -->
+        <section id="view-contact" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2">Mesa Global • México &amp; Europa</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3">Contacto Directo</h2>
+                    <p class="text-slate-300 text-base">Atención ejecutiva bilingüe para inversionistas en Norteamérica y Europa. Inicia una consulta directa por WhatsApp o correo.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="content-panel p-7">
+                        <div class="text-xs font-mono text-brass font-semibold mb-2">MÉXICO • BAJA CALIFORNIA SUR</div>
+                        <div class="text-2xl font-bold text-white font-mono mb-5">+52 612 176 9147</div>
+                        <button type="button" onclick="openWhatsApp('mx', 'Hola Cavieses y Asociados, deseo agendar una consulta sobre inversión en BCS.')" class="w-full py-3 btn-primary text-sm">Abrir WhatsApp México</button>
+                    </div>
+                    <div class="content-panel p-7">
+                        <div class="text-xs font-mono text-slate-300 font-semibold mb-2">EUROPA • INTERNATIONAL DESK</div>
+                        <div class="text-2xl font-bold text-white font-mono mb-5">+46 72 848 44 63</div>
+                        <button type="button" onclick="openWhatsApp('eu', 'Hello Cavieses y Asociados, I would like to schedule a consultation about investing in BCS.')" class="w-full py-3 rounded-md bg-steel hover:bg-steelHover text-white font-bold text-sm transition">Abrir WhatsApp Europa</button>
+                    </div>
+                </div>
+
+                <div class="content-panel p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+                    <div>
+                        <div class="text-xs font-mono text-slate-400 mb-1">Correo Corporativo</div>
+                        <div class="text-lg sm:text-xl font-bold text-slate-100">gcavieses@gmail.com</div>
+                    </div>
+                    <button type="button" onclick="copyText('gcavieses@gmail.com', this)" class="btn-secondary px-6 py-2.5 text-sm">Copiar Correo</button>
+                </div>
+
+                <details class="content-panel p-6 sm:p-8">
+                    <summary class="cursor-pointer font-bold text-base text-white flex items-center justify-between">
+                        <span>Arquitectura Python (FastAPI) &amp; GitHub Repo Blueprint</span>
+                        <span class="text-xs font-mono text-brass">Ver estructura ↓</span>
+                    </summary>
+                    <pre class="mt-5 p-5 rounded bg-navy border border-borderline text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">bcs-nexus-global/
+├── app/
+│   ├── main.py              <span># FastAPI server + CORS + routers</span>
+│   ├── routers/
+│   │   ├── legal.py         <span># Fideicomisos, CLM, Due Diligence API</span>
+│   │   ├── tax.py           <span># Simulador fiscal USD/MXN</span>
+│   │   ├── gis.py           <span># PostGIS EPSG:32612 + GeoJSON</span>
+│   │   ├── esg.py           <span># Matriz SEMARNAT / ASEA / CONAGUA</span>
+│   │   ├── tourism.py       <span># ADR / RevPAR / Cap Rate engine</span>
+│   │   ├── clients.py       <span># Sala de Clientes VDR (RBAC + AES-256)</span>
+│   │   └── certificates.py  <span># Emisión y validación CV/LinkedIn</span>
+│   └── static/index.html    <span># Esta interfaz SPA conectada</span>
+├── requirements.txt
+└── Dockerfile</pre>
+                </details>
+            </div>
+        </section>
+
+        <!-- VIEW 8: SALA DE CLIENTES -->
+        <section id="view-clients" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div class="max-w-2xl">
+                        <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2" data-i18n="cli_tag">Área Privada • Bóveda VDR &amp; Trazabilidad</div>
+                        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3" data-i18n="cli_title">Sala de Clientes</h2>
+                        <p class="text-slate-300 text-base" data-i18n="cli_sub">Seguimiento transparente por expediente: avance legal, topografía UTM, fiscal e impacto ambiental en un solo panel.</p>
+                    </div>
+                    <div class="w-full lg:w-96">
+                        <label class="block text-xs font-mono uppercase text-slate-400 mb-2" data-i18n="cli_select_lbl">Seleccionar Expediente Demo</label>
+                        <select id="client-case-select" onchange="renderClientWorkspace()" class="w-full px-4 py-3 rounded bg-panel border border-brass/50 text-white text-sm font-medium focus:outline-none focus:border-brass">
+                            <option value="case1">Expediente #CA-2026-01 — San Juanico Trust</option>
+                            <option value="case2">Expediente #CA-2026-02 — La Paz Eco-Resort</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="content-panel p-6 sm:p-8 mb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <div id="cw-meta" class="font-mono text-xs text-slate-400 mb-1"></div>
+                            <h3 id="cw-name" class="text-2xl font-bold text-white"></h3>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <div class="text-xs font-mono text-slate-400" data-i18n="cw_overall_lbl">Avance Global</div>
+                            <div id="cw-pct" class="text-3xl font-bold font-mono text-brass"></div>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 rounded bg-navy overflow-hidden mb-6 border border-borderline">
+                        <div id="cw-bar" class="h-full bg-brass transition-all duration-500"></div>
+                    </div>
+                    <div id="cw-phases" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="content-panel p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="text-lg font-bold text-white" data-i18n="cw_vault_t">Bóveda Documental Segura (VDR)</h3>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded bg-navy border border-borderline text-emerald-400">AES-256</span>
+                        </div>
+                        <div id="cw-docs" class="space-y-2.5"></div>
+                    </div>
+                    <div class="content-panel p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-5" data-i18n="cw_log_t">Bitácora de Hitos y Notas del Consultor</h3>
+                            <div id="cw-logs" class="space-y-3"></div>
+                        </div>
+                        <button type="button" onclick="openWhatsApp('mx', 'Hola Cavieses y Asociados, solicito acceso/actualización de mi expediente en la Sala de Clientes.')" class="mt-6 w-full py-3 btn-primary text-sm">
+                            <span data-i18n="cw_wa_btn">Solicitar Acceso Privado por WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 9: COWORKING Y RED PROFESIONAL -->
+        <section id="view-coworking" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2" data-i18n="cw_net_tag">Red Interdisciplinaria • Remoto &amp; BCS</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3" data-i18n="cw_net_title">Coworking y Red Profesional</h2>
+                    <p class="text-slate-300 text-base" data-i18n="cw_net_sub">Invitamos a abogados, topógrafos/SIG, arquitectos, economistas y consultores turísticos a colaborar en proyectos reales con clientes internacionales.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+                    <div class="content-panel p-6">
+                        <div class="text-xs font-mono text-brass font-semibold mb-2">BENEFICIO 01</div>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="cow_b1_t">Acceso a VDR y Deal Flow</h3>
+                        <p class="text-sm text-slate-400" data-i18n="cow_b1_d">Participación en expedientes de inversión inmobiliaria, turística y costera en Baja California Sur con clientes internacionales.</p>
+                    </div>
+                    <div class="content-panel p-6">
+                        <div class="text-xs font-mono text-brass font-semibold mb-2">BENEFICIO 02</div>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="cow_b2_t">Trabajo Flexible y Modular</h3>
+                        <p class="text-sm text-slate-400" data-i18n="cow_b2_d">Modalidad remota internacional, híbrida en BCS o por entregable/proyecto con alcance y honorarios definidos por contrato.</p>
+                    </div>
+                    <div class="content-panel p-6">
+                        <div class="text-xs font-mono text-brass font-semibold mb-2">BENEFICIO 03</div>
+                        <h3 class="text-base font-bold text-white mb-2" data-i18n="cow_b3_t">Certificación Oficial para CV</h3>
+                        <p class="text-sm text-slate-400" data-i18n="cow_b3_d">Al concluir cada proyecto emitimos un certificado verificable con código único para respaldar tu experiencia en CV y LinkedIn.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-2 content-panel p-6 sm:p-8 space-y-4">
+                        <h3 class="text-lg font-bold text-white" data-i18n="cow_roles_t">Perfiles que Integramos</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li class="p-3 rounded bg-navy border border-borderline"><strong class="text-white">Abogados</strong> — Corporativo, inmobiliario, fideicomisos, ambiental.</li>
+                            <li class="p-3 rounded bg-navy border border-borderline"><strong class="text-white">Topógrafos / SIG</strong> — UTM Zona 12N, drones, GIS/PostGIS.</li>
+                            <li class="p-3 rounded bg-navy border border-borderline"><strong class="text-white">Arquitectos / Urbanistas</strong> — PDU, master plans, eco-resorts.</li>
+                            <li class="p-3 rounded bg-navy border border-borderline"><strong class="text-white">Economistas / Contadores</strong> — Fiscal internacional, valuación, ROI.</li>
+                            <li class="p-3 rounded bg-navy border border-borderline"><strong class="text-white">Consultores Turísticos</strong> — Hospitalidad, RNT, eco-turismo.</li>
+                        </ul>
+                    </div>
+                    <form onsubmit="event.preventDefault()" class="lg:col-span-3 content-panel p-6 sm:p-8 space-y-4">
+                        <h3 class="text-lg font-bold text-white" data-i18n="cow_form_t">Postulación a la Red de Coworking</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input id="cow-name" type="text" required placeholder="Nombre completo / Full Name" class="w-full px-4 py-3 rounded bg-navy border border-borderline text-white text-sm focus:border-brass focus:outline-none">
+                            <select id="cow-spec" class="w-full px-4 py-3 rounded bg-navy border border-borderline text-slate-200 text-sm focus:border-brass focus:outline-none">
+                                <option value="Abogado / Legal">Abogado / Legal</option>
+                                <option value="Topógrafo / GIS">Topógrafo / GIS</option>
+                                <option value="Arquitecto / Diseño">Arquitecto / Diseño</option>
+                                <option value="Economista / Fiscal">Economista / Fiscal</option>
+                                <option value="Consultor Turístico">Consultor Turístico</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <select id="cow-mod" class="w-full px-4 py-3 rounded bg-navy border border-borderline text-slate-200 text-sm focus:border-brass focus:outline-none">
+                                <option value="Remoto Internacional">Remoto Internacional</option>
+                                <option value="Híbrido (BCS)">Híbrido (BCS)</option>
+                                <option value="Por Proyecto">Por Proyecto</option>
+                            </select>
+                            <input id="cow-url" type="text" placeholder="LinkedIn o Portafolio URL" class="w-full px-4 py-3 rounded bg-navy border border-borderline text-white text-sm focus:border-brass focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button type="button" onclick="sendCoworkingWhatsApp('mx')" class="py-3 btn-primary text-sm">Postular vía WhatsApp MX</button>
+                            <button type="button" onclick="sendCoworkingWhatsApp('eu')" class="py-3 rounded-md bg-steel hover:bg-steelHover text-white font-bold text-sm transition">Postular vía WhatsApp EU</button>
+                        </div>
+                        <div id="cow-confirm" class="hidden p-4 rounded bg-navy border border-verified text-emerald-400 text-xs font-mono"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 10: TRABAJOS REALIZADOS Y CERTIFICADOS PARA CV -->
+        <section id="view-portfolio" class="view-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <button type="button" onclick="navigateTo('home')" class="btn-secondary px-3.5 py-1.5 text-xs mb-6">← <span data-i18n="back_home">Volver al Inicio</span></button>
+                <div class="max-w-3xl mb-10">
+                    <div class="text-xs font-mono uppercase tracking-[0.2em] text-brass mb-2" data-i18n="port_tag">Portafolio &amp; Validación Profesional</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3" data-i18n="port_title">Trabajos Realizados y Certificados CV</h2>
+                    <p class="text-slate-300 text-base" data-i18n="port_sub">Explora proyectos ejecutados y verifica la validez de los Certificados de Colaboración emitidos por Cavieses y Asociados.</p>
+                </div>
+
+                <div class="content-panel p-6 sm:p-8 mb-12">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
+                        <div>
+                            <div class="text-xs font-mono text-brass font-semibold mb-1">VALIDADOR OFICIAL • CV / LINKEDIN</div>
+                            <h3 class="text-xl font-bold text-white" data-i18n="cert_ver_t">Verificador de Certificados de Colaboración</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono">
+                            <span class="text-slate-400 self-center mr-1">IDs demo:</span>
+                            <button type="button" onclick="verifyCert('CA-CERT-2026-01')" class="btn-secondary px-3 py-1.5 text-xs">CA-CERT-2026-01</button>
+                            <button type="button" onclick="verifyCert('CA-CERT-2026-02')" class="btn-secondary px-3 py-1.5 text-xs">CA-CERT-2026-02</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+                        <input id="cert-input" type="text" placeholder="Ingresa código (ej. CA-CERT-2026-01)" class="flex-1 px-4 py-3 rounded bg-navy border border-borderline text-white font-mono text-sm uppercase focus:border-brass focus:outline-none">
+                        <button type="button" onclick="verifyCert()" class="px-8 py-3 btn-primary text-sm">
+                            <span data-i18n="cert_btn">Verificar Certificado</span>
+                        </button>
+                    </div>
+                    <div id="cert-result" class="hidden"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <h3 class="text-xl font-bold text-white" data-i18n="port_grid_t">Proyectos Completados</h3>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono">
+                        <button type="button" onclick="filterPortfolio('all')" data-cat="all" class="pf-btn px-3.5 py-2 rounded bg-brass text-navy font-bold">Todos</button>
+                        <button type="button" onclick="filterPortfolio('legal')" data-cat="legal" class="pf-btn px-3.5 py-2 rounded bg-panel border border-borderline text-slate-300 hover:border-brass">Legal</button>
+                        <button type="button" onclick="filterPortfolio('gis')" data-cat="gis" class="pf-btn px-3.5 py-2 rounded bg-panel border border-borderline text-slate-300 hover:border-brass">GIS / UTM</button>
+                        <button type="button" onclick="filterPortfolio('tourism')" data-cat="tourism" class="pf-btn px-3.5 py-2 rounded bg-panel border border-borderline text-slate-300 hover:border-brass">Turismo</button>
+                        <button type="button" onclick="filterPortfolio('esg')" data-cat="esg" class="pf-btn px-3.5 py-2 rounded bg-panel border border-borderline text-slate-300 hover:border-brass">ESG</button>
+                    </div>
+                </div>
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- Printable Certificate Modal -->
+        <div id="cert-modal" class="hidden fixed inset-0 z-[70] bg-navy/90 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-surface border-2 border-brass rounded-lg max-w-2xl w-full p-8 sm:p-10 relative shadow-2xl">
+                <button type="button" onclick="closeCertModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+                <div class="border border-brass/40 rounded p-6 sm:p-8 text-center bg-navy">
+                    <div class="text-xs font-mono uppercase tracking-[0.22em] text-brass mb-2">Cavieses y Asociados • BCS Nexus Global</div>
+                    <h4 class="text-2xl font-bold text-white mb-4">Certificado de Colaboración Profesional</h4>
+                    <p class="text-xs font-mono text-slate-400 mb-5" id="cm-id">ID: CA-CERT-2026-01</p>
+                    <p class="text-sm text-slate-300 mb-2">Se certifica que</p>
+                    <div id="cm-name" class="text-2xl font-bold text-brass mb-2"></div>
+                    <div id="cm-role" class="text-sm font-semibold text-white mb-4"></div>
+                    <p id="cm-scope" class="text-xs text-slate-400 leading-relaxed mb-6"></p>
+                    <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-4 border-t border-borderline">
+                        <span id="cm-date"></span>
+                        <span class="text-emerald-400 font-bold">✓ VERIFICADO</span>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-3 mt-6">
+                    <button type="button" onclick="window.print()" class="px-6 py-2.5 btn-primary text-xs">Imprimir / Guardar PDF</button>
+                    <button type="button" onclick="closeCertModal()" class="px-6 py-2.5 btn-secondary text-xs">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-borderline bg-surface py-10 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6 text-xs text-slate-400">
+            <div>
+                <div class="text-slate-100 font-bold uppercase tracking-wider">Cavieses y Asociados | BCS Nexus Global</div>
+                <div class="mt-1">Baja California Sur, México • Europa Desk • gcavieses@gmail.com</div>
+            </div>
+            <div class="flex flex-wrap justify-start md:justify-center gap-4 font-medium">
+                <button type="button" onclick="navigateTo('home')" class="hover:text-brass transition">Inicio</button>
+                <button type="button" onclick="navigateTo('legal')" class="hover:text-brass transition">Legal</button>
+                <button type="button" onclick="navigateTo('tax')" class="hover:text-brass transition">Impuestos</button>
+                <button type="button" onclick="navigateTo('gis')" class="hover:text-brass transition">GIS/UTM</button>
+                <button type="button" onclick="navigateTo('esg')" class="hover:text-brass transition">ESG</button>
+                <button type="button" onclick="navigateTo('tourism')" class="hover:text-brass transition">Turismo</button>
+                <button type="button" onclick="navigateTo('clients')" class="hover:text-brass transition">Clientes</button>
+                <button type="button" onclick="navigateTo('coworking')" class="hover:text-brass transition">Coworking</button>
+                <button type="button" onclick="navigateTo('portfolio')" class="hover:text-brass transition">Certificados</button>
+                <button type="button" onclick="navigateTo('contact')" class="hover:text-brass transition">Contacto</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Quick Menu -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+        <div id="wa-menu" class="wa-float-menu flex-col gap-2 bg-surface border border-brass/50 rounded-md p-3 shadow-2xl">
+            <button type="button" onclick="openWhatsApp('mx', 'Hola Cavieses y Asociados, consulta desde la plataforma web.')" class="px-4 py-2 btn-primary text-xs whitespace-nowrap">WhatsApp MX (+52 612...)</button>
+            <button type="button" onclick="openWhatsApp('eu', 'Hello Cavieses y Asociados, inquiry from the web platform.')" class="px-4 py-2 rounded bg-steel hover:bg-steelHover text-white text-xs font-bold whitespace-nowrap transition">WhatsApp EU (+46 72...)</button>
+        </div>
+        <button type="button" onclick="document.getElementById('wa-menu').classList.toggle('open')" class="w-12 h-12 rounded-md bg-brass hover:bg-brassHover text-navy shadow-xl flex items-center justify-center transition" aria-label="WhatsApp">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </button>
+    </div>
+
+    <script>
+        /* Navigation & Mobile Menu */
+        function navigateTo(viewId) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === viewId));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function toggleMobileMenu(force) {
+            const m = document.getElementById('mobile-menu');
+            if (typeof force === 'boolean') m.classList.toggle('hidden', !force);
+            else m.classList.toggle('hidden');
+        }
+        function openWhatsApp(region, msg) {
+            const phone = region === 'eu' ? '46728484463' : '526121769147';
+            window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(T(msg)), '_blank', 'noopener,noreferrer');
+        }
+        function copyText(txt, btn) {
+            const t = document.createElement('input');
+            t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+            btn.firstChild.nodeValue = T('¡Copiado!');
+            setTimeout(() => btn.firstChild.nodeValue = T('Copiar Correo'), 1800);
+        }
+
+        /* Bilingual Dictionary */
+        const I18N = {
+            es: {
+                nav_home: 'Inicio', nav_legal: 'Legal', nav_tax: 'Impuestos',
+                nav_gis: 'GIS / UTM', nav_esg: 'ESG', nav_tourism: 'Turismo',
+                nav_clients: 'Sala Clientes', nav_coworking: 'Coworking', nav_portfolio: 'Certificados',
+                nav_contact: 'Contacto', nav_cta: 'Consulta Global', back_home: 'Volver al Inicio',
+                hero_badge: 'Asesoría Legal • Economía • Ingeniería Geoespacial',
+                hero_title: 'Ingeniería Legal, Fiscal y Geoespacial para <span class="text-brass">Inversión Global en BCS</span>',
+                hero_sub: 'Plataforma ejecutiva de Cavieses y Asociados para inversionistas extranjeros en Baja California Sur. Blindaje jurídico en Zona Restringida, ingeniería fiscal USD/MXN, topografía UTM Zona 12N, cumplimiento ambiental y desarrollo de negocios turísticos.',
+                hero_btn1: 'Explorar Sala de Clientes', hero_btn2: 'Contacto México & Europa', kpi_eu: 'Atención Directa Internacional',
+                home_mod_tag: 'Ecosistema Integrado', home_mod_title: 'Áreas de Práctica Conectadas',
+                home_mod_sub: 'Seleccione un módulo para acceder a sus simuladores, matrices regulatorias y herramientas de seguimiento.',
+                card_clients_t: 'Sala de Clientes', card_clients_d: 'Área privada de seguimiento por expediente con barra de avance, bóveda documental segura y bitácora de hitos.',
+                card_cowork_t: 'Coworking y Red Profesional', card_cowork_d: 'Espacio para abogados, topógrafos, arquitectos y economistas externos con postulación directa a proyectos.',
+                card_port_t: 'Trabajos y Certificados CV', card_port_d: 'Portafolio filtrable de casos completados y verificador oficial de constancias de colaboración para CV y LinkedIn.',
+                open_mod: 'Ingresar al módulo', open_contact: 'Contactar ahora',
+                cli_tag: 'Área Privada • Bóveda VDR & Trazabilidad', cli_title: 'Sala de Clientes',
+                cli_sub: 'Seguimiento transparente por expediente: avance legal, topografía UTM, fiscal e impacto ambiental en un solo panel.',
+                cli_select_lbl: 'Seleccionar Expediente Demo', cw_overall_lbl: 'Avance Global',
+                cw_vault_t: 'Bóveda Documental Segura (VDR)', cw_log_t: 'Bitácora de Hitos y Notas del Consultor',
+                cw_wa_btn: 'Solicitar Acceso Privado por WhatsApp',
+                cw_net_tag: 'Red Interdisciplinaria • Remoto & BCS', cw_net_title: 'Coworking y Red Profesional',
+                cw_net_sub: 'Invitamos a abogados, topógrafos/SIG, arquitectos, economistas y consultores turísticos a colaborar en proyectos reales con clientes internacionales.',
+                cow_b1_t: 'Acceso a VDR y Deal Flow', cow_b1_d: 'Participación en expedientes de inversión inmobiliaria, turística y costera en Baja California Sur con clientes internacionales.',
+                cow_b2_t: 'Trabajo Flexible y Modular', cow_b2_d: 'Modalidad remota internacional, híbrida en BCS o por entregable/proyecto con alcance y honorarios definidos por contrato.',
+                cow_b3_t: 'Certificación Oficial para CV', cow_b3_d: 'Al concluir cada proyecto emitimos un certificado verificable con código único para respaldar tu experiencia en CV y LinkedIn.',
+                cow_roles_t: 'Perfiles que Integramos', cow_form_t: 'Postulación a la Red de Coworking',
+                port_tag: 'Portafolio & Validación Profesional', port_title: 'Trabajos Realizados y Certificados CV',
+                port_sub: 'Explora proyectos ejecutados y verifica la validez de los Certificados de Colaboración emitidos por Cavieses y Asociados.',
+                cert_ver_t: 'Verificador de Certificados de Colaboración', cert_btn: 'Verificar Certificado', port_grid_t: 'Proyectos Completados'
+            },
+            en: {
+                nav_home: 'Home', nav_legal: 'Legal', nav_tax: 'Tax',
+                nav_gis: 'GIS / UTM', nav_esg: 'ESG', nav_tourism: 'Tourism',
+                nav_clients: 'Client Room', nav_coworking: 'Coworking', nav_portfolio: 'Certificates',
+                nav_contact: 'Contact', nav_cta: 'Global Inquiry', back_home: 'Back to Home',
+                hero_badge: 'Legal Advisory • Economics • Geospatial Engineering',
+                hero_title: 'Legal, Tax & Geospatial Engineering for <span class="text-brass">Global Investment in BCS</span>',
+                hero_sub: 'Executive platform by Cavieses y Asociados for foreign investors in Baja California Sur. Restricted Zone legal shielding, USD/MXN tax engineering, UTM Zone 12N topography, environmental compliance, and hospitality business development.',
+                hero_btn1: 'Explore Client Room', hero_btn2: 'Mexico & Europe Desk', kpi_eu: 'Direct International Support',
+                home_mod_tag: 'Integrated Ecosystem', home_mod_title: 'Connected Practice Divisions',
+                home_mod_sub: 'Select a module below to access its simulators, regulatory matrices, and tracking tools.',
+                card_clients_t: 'Client Workspace Room', card_clients_d: 'Private case tracking room with live progress bar, secure VDR document vault, and milestone activity log.',
+                card_cowork_t: 'Coworking & Talent Hub', card_cowork_d: 'Space for external lawyers, surveyors, architects, and economists with direct application and global deal flow.',
+                card_port_t: 'Work & CV Certificates', card_port_d: 'Filterable showcase of completed projects and official collaboration certificate verifier for CV and LinkedIn.',
+                open_mod: 'Open module', open_contact: 'Connect now',
+                cli_tag: 'Private Room • VDR Vault & Tracking', cli_title: 'Client Workspace Room',
+                cli_sub: 'Transparent tracking per file: legal, UTM topography, tax, and environmental progress in one executive dashboard.',
+                cli_select_lbl: 'Select Demo File', cw_overall_lbl: 'Overall Progress',
+                cw_vault_t: 'Secure Document Vault (VDR)', cw_log_t: 'Milestone Log & Consultant Notes',
+                cw_wa_btn: 'Request Private Access via WhatsApp',
+                cw_net_tag: 'Interdisciplinary Network • Remote & BCS', cw_net_title: 'Coworking & Talent Hub',
+                cw_net_sub: 'We invite lawyers, GIS surveyors, architects, economists, and tourism consultants to collaborate on real international client projects.',
+                cow_b1_t: 'VDR Access & Deal Flow', cow_b1_d: 'Work on real estate, tourism, and coastal investment files in Baja California Sur for international investors.',
+                cow_b2_t: 'Flexible Modular Work', cow_b2_d: 'International remote, hybrid in BCS, or project-based collaboration with clear contractual scope.',
+                cow_b3_t: 'Official CV Certification', cow_b3_d: 'Upon completion we issue a verifiable certificate with a unique code to validate your experience on CVs and LinkedIn.',
+                cow_roles_t: 'Specialties We Integrate', cow_form_t: 'Apply to the Coworking Network',
+                port_tag: 'Portfolio & Credential Validation', port_title: 'Completed Work & CV Certificates',
+                port_sub: 'Browse completed projects and verify Collaboration Certificates issued by Cavieses y Asociados.',
+                cert_ver_t: 'Collaboration Certificate Verifier', cert_btn: 'Verify Certificate', port_grid_t: 'Completed Projects'
+            }
+        };
+
+        /* Diccionario ES → EN de todo el contenido que no usa data-i18n (textos fijos, atributos y datos dinámicos).
+           La clave es el texto exacto en español. Para añadir contenido nuevo basta con agregar aquí su traducción. */
+        const EN_TEXT = {
+            // Menú y etiquetas accesibles
+            'Navegación principal': 'Main navigation', 'Menú': 'Menu', 'Inicio': 'Home', 'Impuestos': 'Tax', 'Turismo': 'Tourism',
+            'Clientes': 'Clients', 'Certificados': 'Certificates', 'Contacto': 'Contact', 'Legal y Fideicomisos': 'Legal & Trusts',
+            'Impuestos y Economía': 'Tax & Economics', 'Impacto Ambiental': 'Environmental Impact', 'Sala de Clientes': 'Client Room',
+            'Coworking y Red': 'Coworking & Network', 'Trabajos y Certificados': 'Work & Certificates', 'Contacto Global': 'Global Contact',
+            'Acceder a Sala de Clientes': 'Enter Client Room',
+            // Inicio
+            'Bóveda Documental AES-256': 'AES-256 Document Vault', 'Certificados Verificables': 'Verifiable Certificates',
+            '01 • División Jurídica': '01 • Legal Division',
+            'Fideicomiso en Zona Restringida (SRE/RNIE), Due Diligence interactivo y biblioteca de contratos CLM bilingües.': 'Restricted Zone bank trust (SRE/RNIE), interactive due diligence, and a library of bilingual CLM contracts.',
+            '02 • Economía y Fiscal': '02 • Economics & Tax',
+            'Simulador de costos de cierre en BCS (ISABI, ISR, IVA, notaría) USD/MXN y comparador Fideicomiso vs. S. de R.L.': 'BCS closing cost simulator in USD/MXN (ISABI transfer tax, ISR income tax, IVA/VAT, notary fees) and bank trust vs. S. de R.L. comparison.',
+            '03 • Ingeniería Geoespacial': '03 • Geospatial Engineering', 'GIS y Topografía UTM 12N': 'GIS & UTM 12N Surveying',
+            'Visor interactivo con capas ZOFEMAT, ANP, PDU y Ejidos/PHINA, lectura de coordenadas en vivo y descarga GeoJSON.': 'Interactive viewer with ZOFEMAT (federal coastal zone), ANP (protected areas), PDU (urban plan) and ejido/PHINA layers, live coordinate readout, and GeoJSON download.',
+            '04 • Normativa Ambiental': '04 • Environmental Regulation', 'Impacto Ambiental (ESG)': 'Environmental Impact (ESG)',
+            'Matriz normativa SEMARNAT / ASEA / CONAGUA con estimación de trámites (MIA, DTU) según tipo de suelo.': 'SEMARNAT / ASEA / CONAGUA regulatory matrix with estimated filings (MIA, DTU) by land type.',
+            '05 • Hospitalidad': '05 • Hospitality', 'Negocios Turísticos': 'Tourism Business',
+            'Estudio ROI con ADR, RevPAR, ocupación estacional, NOI y checklist regulatorio RNT / ISH en BCS.': 'ROI study with ADR, RevPAR, seasonal occupancy, NOI, and the RNT (tourism registry) / ISH (lodging tax) regulatory checklist for BCS.',
+            '06 • Área Privada': '06 • Private Area', '07 • Colaboración': '07 • Collaboration', '08 • Validación': '08 • Validation',
+            '09 • Mesa Internacional': '09 • International Desk', 'Contacto & Arquitectura': 'Contact & Architecture',
+            'Atención directa México (+52 612 176 9147) y Europa (+46 72 848 44 63), correo corporativo y plano técnico FastAPI.': 'Direct support in Mexico (+52 612 176 9147) and Europe (+46 72 848 44 63), corporate email, and FastAPI technical blueprint.',
+            // Legal
+            'División Jurídica • Zona Restringida & CLM': 'Legal Division • Restricted Zone & CLM',
+            'Gestión integral de fideicomisos bancarios para extranjeros, Due Diligence inmobiliario y contratos con trazabilidad jurídica.': 'End-to-end management of bank trusts for foreign buyers, real estate due diligence, and legally traceable contracts.',
+            'Flujo de Fideicomiso en Zona Restringida': 'Restricted Zone Trust Process',
+            '01. KYC & Oferta': '01. KYC & Offer', '02. Permiso SRE': '02. SRE Permit', '03. Firma Notarial': '03. Notarial Signing', '04. Registro RNIE': '04. RNIE Registration',
+            'Revisión de identidad (KYC), carta de oferta y depósito de garantía en cuenta Escrow bilingüe con cláusulas de salida protegidas.': 'Identity review (KYC), offer letter, and earnest money deposit in a bilingual escrow account with protected exit clauses.',
+            'Solicitud y obtención del permiso de la Secretaría de Relaciones Exteriores (SRE) para constituir el fideicomiso bancario en Zona Restringida (50 años renovables).': 'Application for and issuance of the permit from the Ministry of Foreign Affairs (SRE) to establish the bank trust in the Restricted Zone (50 years, renewable).',
+            'Firma de escritura pública ante Notario en Baja California Sur, liquidación de impuestos (ISABI, avalúo, derechos) y entrega de posesión.': 'Signing of the public deed before a Notary Public in Baja California Sur, settlement of taxes and charges (ISABI transfer tax, appraisal, government fees), and delivery of possession.',
+            'Inscripción en el Registro Público de la Propiedad y alta obligatoria ante el Registro Nacional de Inversiones Extranjeras (RNIE).': 'Recording in the Public Registry of Property and mandatory registration with the National Registry of Foreign Investment (RNIE).',
+            'Checklist Due Diligence': 'Due Diligence Checklist',
+            'Certificado de Libertad de Gravamen': 'Certificate of No Encumbrances', 'Validación de Título vs. Ejido (PHINA)': 'Title Validation vs. Ejido Land (PHINA)',
+            'Plano Topográfico UTM Zona 12N': 'UTM Zone 12N Topographic Survey', 'Constancia de No Adeudo Predial / Agua': 'Proof of No Outstanding Property Tax / Water Charges',
+            'Factibilidad de Uso de Suelo (PDU)': 'Land Use Feasibility (PDU)', 'Revisión de Colindancia ZOFEMAT / ANP': 'ZOFEMAT / ANP Boundary Review',
+            'Biblioteca de Contratos CLM': 'CLM Contract Library',
+            'Promesa de Compraventa (Bilingüe)': 'Promise to Purchase Agreement (Bilingual)', 'Condiciones suspensivas, Escrow y penalidades.': 'Conditions precedent, escrow, and penalties.',
+            'Instrucción al Fiduciario': 'Instruction to the Trustee', 'Cesión de derechos fideicomisarios o designación de beneficiarios.': 'Assignment of beneficiary rights or designation of beneficiaries.',
+            'Poder Especial (POA)': 'Special Power of Attorney (POA)', 'Representación legal ante Notario, SRE y bancos.': 'Legal representation before the Notary, SRE, and banks.',
+            'Estatutos S. de R.L. de C.V.': 'S. de R.L. de C.V. Bylaws', 'Gobierno corporativo y reparto de utilidades.': 'Corporate governance and profit distribution.',
+            // Impuestos
+            'Economía y Fiscal • USD / MXN': 'Economics & Tax • USD / MXN',
+            'Estimador orientativo de costos de cierre inmobiliario en Baja California Sur y comparador de estructuras jurídicas para inversión extranjera.': 'Indicative estimator of real estate closing costs in Baja California Sur and comparison of legal structures for foreign investment.',
+            'Simulador de Costos de Cierre (BCS)': 'Closing Cost Simulator (BCS)', 'Valor de Propiedad (USD)': 'Property Value (USD)',
+            'Tipo de Cambio (MXN/USD)': 'Exchange Rate (MXN/USD)', 'Tipo de Operación': 'Transaction Type',
+            'Fideicomiso Bancario': 'Bank Trust (Fideicomiso)', 'Sociedad (S. de R.L.)': 'Company (S. de R.L.)',
+            'Solicitar Corrida Fiscal Formal': 'Request a Formal Tax Projection', 'Comparador de Estructuras de Tenencia': 'Ownership Structure Comparison', 'Criterio': 'Criterion',
+            'ISABI estimado (2.5%)': 'Estimated ISABI transfer tax (2.5%)', 'Honorarios Notariales y RPP': 'Notary and Public Registry Fees',
+            'Constitución Fideicomiso / SRE': 'Trust Setup / SRE', 'Constitución S. de R.L.': 'S. de R.L. Incorporation',
+            'Total Estimado (USD)': 'Estimated Total (USD)', 'Equivalente MXN (TC {fx})': 'MXN Equivalent (FX rate {fx})',
+            'Uso ideal': 'Best for', 'Residencial / Playa': 'Residential / Beachfront', 'Negocios / Rentas': 'Business / Rentals', 'Desarrollos / Socios': 'Developments / Partners',
+            'Plazo': 'Term', '50 años renovables': '50 years, renewable', 'Indefinido': 'Indefinite',
+            'Permiso SRE': 'SRE Permit', 'Requerido': 'Required', 'Aviso RNIE': 'RNIE notice',
+            'Costo anual': 'Annual cost', 'Cuota bancaria': 'Bank fee', 'Contabilidad mensual': 'Monthly accounting', 'Contabilidad + comisario': 'Accounting + statutory auditor',
+            // GIS
+            'Ingeniería Geoespacial • EPSG:32612': 'Geospatial Engineering • EPSG:32612', 'GIS y Topografía UTM': 'GIS & UTM Surveying',
+            'Visor conceptual de delimitación de predios en Baja California Sur con superposición de capas federales y exportación GeoJSON.': 'Conceptual viewer of parcel boundaries in Baja California Sur with federal layer overlays and GeoJSON export.',
+            'VISOR ACTIVO: UTM 12N (WGS84)': 'ACTIVE VIEWER: UTM 12N (WGS84)', 'PREDIO 4.28 Ha': 'PARCEL 4.28 ha', 'Capas Oficiales': 'Official Layers',
+            'ZOFEMAT (20m)': 'Federal Coastal Zone (ZOFEMAT, 20 m)', 'ANP Protegida': 'Protected Natural Area (ANP)', 'PDU Urbano': 'Urban Development Plan (PDU)', 'Ejido / PHINA': 'Ejido Communal Land / PHINA',
+            'Descargar Ficha GeoJSON': 'Download GeoJSON File', 'Predio BCS Demo': 'BCS Demo Parcel', 'predio_bcs_utm12n.geojson': 'bcs_parcel_utm12n.geojson',
+            // ESG
+            'Normativa Ambiental • SEMARNAT / ASEA / CONAGUA': 'Environmental Regulation • SEMARNAT / ASEA / CONAGUA',
+            'Selecciona la ubicación y escala del proyecto para visualizar la matriz de permisos ambientales requeridos en Baja California Sur.': 'Select the project location and scale to view the matrix of environmental permits required in Baja California Sur.',
+            'Frente de Playa / ZOFEMAT': 'Beachfront / ZOFEMAT', 'Colindancia con ANP': 'Adjacent to a Protected Area (ANP)', 'Zona Urbana / PDU': 'Urban Zone / PDU',
+            'Residencial Unifamiliar': 'Single-Family Residential', 'Hotel Boutique / Glamping': 'Boutique Hotel / Glamping', 'Master Plan / Desarrollo Mixto': 'Master Plan / Mixed-Use Development',
+            'Manifestación de Impacto Ambiental (MIA)': 'Environmental Impact Statement (MIA)', 'Exento / IP': 'Exempt / Preventive Report (IP)', 'Obligatorio': 'Mandatory',
+            'Concesión ZOFEMAT (SEMARNAT)': 'ZOFEMAT Concession (SEMARNAT)', 'Requerida (20m)': 'Required (20 m)', 'No aplica': 'Not applicable',
+            'Permiso CONAGUA / Manejo Hídrico': 'CONAGUA Permit / Water Management', 'Factibilidad local': 'Local feasibility', 'Evaluación federal': 'Federal assessment',
+            // Turismo
+            'Hospitalidad y Turismo': 'Hospitality & Tourism', 'Desarrollo de Negocios Turísticos': 'Tourism Business Development',
+            'Simulador financiero de hospitalidad (ADR, RevPAR, ocupación estacional y NOI) ajustado a destinos clave de Baja California Sur.': 'Hospitality financial simulator (ADR, RevPAR, seasonal occupancy, and NOI) tuned to key destinations in Baja California Sur.',
+            'Tarifa Diaria Promedio (ADR USD)': 'Average Daily Rate (ADR, USD)', 'Ocupación Anual (%)': 'Annual Occupancy (%)', 'Número de Llaves / Unidades': 'Number of Keys / Units',
+            'Descontar comisión OTAs (Airbnb / Booking 16%)': 'Deduct OTA commission (Airbnb / Booking 16%)',
+            'RevPAR Neto': 'Net RevPAR', 'Ingreso Bruto Anual': 'Annual Gross Revenue', 'NOI Estimado (52%)': 'Estimated NOI (52%)', 'Cumplimiento': 'Compliance', 'RNT + ISH BCS': 'RNT registry + ISH lodging tax (BCS)',
+            // Contacto
+            'Mesa Global • México & Europa': 'Global Desk • Mexico & Europe', 'Contacto Directo': 'Direct Contact',
+            'Atención ejecutiva bilingüe para inversionistas en Norteamérica y Europa. Inicia una consulta directa por WhatsApp o correo.': 'Bilingual executive support for investors in North America and Europe. Start a direct inquiry by WhatsApp or email.',
+            'MÉXICO • BAJA CALIFORNIA SUR': 'MEXICO • BAJA CALIFORNIA SUR', 'EUROPA • INTERNATIONAL DESK': 'EUROPE • INTERNATIONAL DESK',
+            'Abrir WhatsApp México': 'Open WhatsApp Mexico', 'Abrir WhatsApp Europa': 'Open WhatsApp Europe',
+            'Correo Corporativo': 'Corporate Email', 'Copiar Correo': 'Copy Email', '¡Copiado!': 'Copied!',
+            'Arquitectura Python (FastAPI) & GitHub Repo Blueprint': 'Python Architecture (FastAPI) & GitHub Repo Blueprint', 'Ver estructura ↓': 'View structure ↓',
+            '# Fideicomisos, CLM, Due Diligence API': '# Trusts, CLM, Due Diligence API', '# Simulador fiscal USD/MXN': '# USD/MXN tax simulator',
+            '# Matriz SEMARNAT / ASEA / CONAGUA': '# SEMARNAT / ASEA / CONAGUA matrix', '# Sala de Clientes VDR (RBAC + AES-256)': '# Client Room VDR (RBAC + AES-256)',
+            '# Emisión y validación CV/LinkedIn': '# CV/LinkedIn issuance and validation', '# Esta interfaz SPA conectada': '# This connected SPA interface',
+            'Baja California Sur, México • Europa Desk • gcavieses@gmail.com': 'Baja California Sur, Mexico • Europe Desk • gcavieses@gmail.com',
+            // Mensajes de WhatsApp
+            'Hola Cavieses y Asociados, quiero una corrida fiscal formal para una propiedad en BCS.': 'Hello Cavieses y Asociados, I would like a formal tax projection for a property in BCS.',
+            'Hola Cavieses y Asociados, deseo agendar una consulta sobre inversión en BCS.': 'Hello Cavieses y Asociados, I would like to schedule a consultation about investing in BCS.',
+            'Hola Cavieses y Asociados, solicito acceso/actualización de mi expediente en la Sala de Clientes.': 'Hello Cavieses y Asociados, I would like to request access to, or an update on, my file in the Client Room.',
+            'Hola Cavieses y Asociados, consulta desde la plataforma web.': 'Hello Cavieses y Asociados, inquiry from the web platform.',
+            // Sala de Clientes
+            'Expediente #CA-2026-01 — San Juanico Trust': 'File #CA-2026-01 — San Juanico Trust', 'Expediente #CA-2026-02 — La Paz Eco-Resort': 'File #CA-2026-02 — La Paz Eco-Resort',
+            '#CA-2026-01 • Zona Restringida • UTM 12N': '#CA-2026-01 • Restricted Zone • UTM 12N', '#CA-2026-02 • Desarrollo Turístico • La Paz, BCS': '#CA-2026-02 • Tourism Development • La Paz, BCS',
+            'Legal / Fideicomiso': 'Legal / Trust', 'Topografía UTM': 'UTM Survey', 'Fiscal USD/MXN': 'Tax USD/MXN', 'Ambiental ESG': 'Environmental ESG',
+            'Fiscal & ROI': 'Tax & ROI', 'Ambiental / RNT': 'Environmental / RNT',
+            'Permiso SRE Fideicomiso': 'SRE Trust Permit', 'Plano Topográfico UTM 12N': 'UTM 12N Topographic Survey', 'Escritura Pública (Borrador)': 'Public Deed (Draft)',
+            'Estudio MIA / SEMARNAT': 'MIA Study / SEMARNAT', 'Contrato Promesa Escrow': 'Escrow Promise Agreement', 'Acta Constitutiva S. de R.L.': 'S. de R.L. Articles of Incorporation',
+            'Polígono Predio GeoJSON': 'Parcel Polygon (GeoJSON)', 'Corrida Financiera ADR/RevPAR': 'ADR/RevPAR Financial Projection', 'Dictamen DTU / SEMARNAT': 'DTU Ruling / SEMARNAT', 'Registro RNT (SECTUR)': 'RNT Registration (SECTUR)',
+            'Aprobado': 'Approved', 'En Revisión': 'Under Review', 'Pendiente': 'Pending',
+            '18 Ene 2026': 'Jan 18, 2026', '10 Ene 2026': 'Jan 10, 2026', '03 Ene 2026': 'Jan 3, 2026', '22 Ene 2026': 'Jan 22, 2026', '14 Ene 2026': 'Jan 14, 2026', '05 Ene 2026': 'Jan 5, 2026',
+            'Área Legal': 'Legal Team', 'Fiscal': 'Tax',
+            'Autorización SRE emitida y cargada a la bóveda VDR.': 'SRE authorization issued and uploaded to the VDR vault.',
+            'Cotejo de vértices costeros validado sin traslape ZOFEMAT.': 'Coastal vertex check validated with no ZOFEMAT overlap.',
+            'Cálculo preliminar ISABI y estrategia USD/MXN entregada al cliente.': 'Preliminary ISABI calculation and USD/MXN strategy delivered to the client.',
+            'Escenario base proyectado con ocupación 64% y ADR $260 USD.': 'Base scenario projected at 64% occupancy and a $260 USD ADR.',
+            'Estatutos sociales ajustados para admisión de socios extranjeros.': 'Bylaws adjusted to admit foreign partners.',
+            'Levantamiento preliminar con curvas de nivel y acceso carretero.': 'Preliminary survey with contour lines and road access.',
+            // Coworking
+            'BENEFICIO 01': 'BENEFIT 01', 'BENEFICIO 02': 'BENEFIT 02', 'BENEFICIO 03': 'BENEFIT 03',
+            'Abogados': 'Lawyers', '— Corporativo, inmobiliario, fideicomisos, ambiental.': '— Corporate, real estate, trusts, environmental.',
+            'Topógrafos / SIG': 'Surveyors / GIS', '— UTM Zona 12N, drones, GIS/PostGIS.': '— UTM Zone 12N, drones, GIS/PostGIS.',
+            'Arquitectos / Urbanistas': 'Architects / Urban Planners', '— PDU, master plans, eco-resorts.': '— Urban development plans (PDU), master plans, eco-resorts.',
+            'Economistas / Contadores': 'Economists / Accountants', '— Fiscal internacional, valuación, ROI.': '— International tax, valuation, ROI.',
+            'Consultores Turísticos': 'Tourism Consultants', '— Hospitalidad, RNT, eco-turismo.': '— Hospitality, RNT registry, ecotourism.',
+            'Nombre completo / Full Name': 'Full name', 'LinkedIn o Portafolio URL': 'LinkedIn or portfolio URL',
+            'Abogado / Legal': 'Lawyer / Legal', 'Topógrafo / GIS': 'Surveyor / GIS', 'Arquitecto / Diseño': 'Architect / Design', 'Economista / Fiscal': 'Economist / Tax', 'Consultor Turístico': 'Tourism Consultant',
+            'Remoto Internacional': 'International Remote', 'Híbrido (BCS)': 'Hybrid (BCS)', 'Por Proyecto': 'Per Project',
+            'Postular vía WhatsApp MX': 'Apply via WhatsApp MX', 'Postular vía WhatsApp EU': 'Apply via WhatsApp EU', 'Profesional': 'Professional',
+            '✓ Postulación preparada para {name} ({spec} • {mod}). Abriendo WhatsApp ({region})...': '✓ Application prepared for {name} ({spec} • {mod}). Opening WhatsApp ({region})...',
+            'Hola Cavieses y Asociados — Postulación Red de Coworking': 'Hello Cavieses y Asociados — Coworking Network Application',
+            'Nombre': 'Name', 'Especialidad': 'Specialty', 'Modalidad': 'Work arrangement', 'Portafolio/LinkedIn': 'Portfolio/LinkedIn',
+            // Portafolio y certificados
+            'VALIDADOR OFICIAL • CV / LINKEDIN': 'OFFICIAL VALIDATOR • CV / LINKEDIN', 'IDs demo:': 'Demo IDs:',
+            'Ingresa código (ej. CA-CERT-2026-01)': 'Enter code (e.g. CA-CERT-2026-01)', 'Todos': 'All',
+            'LEGAL / FIDEICOMISO': 'LEGAL / TRUST', 'Fideicomiso Costero Bahía de La Paz': 'Bay of La Paz Coastal Trust', 'Cierre en 28 días • $1.8M USD': 'Closed in 28 days • $1.8M USD',
+            'Estructuración completa en Zona Restringida, KYC bancario, permiso SRE e inscripción RNIE para inversionista europeo.': 'Full Restricted Zone structuring, bank KYC, SRE permit, and RNIE registration for a European investor.',
+            'Delimitación Costera San Juanico': 'San Juanico Coastal Boundary Survey', '4.28 Ha • EPSG:32612': '4.28 ha • EPSG:32612',
+            'Levantamiento topográfico georreferenciado, validación de franja ZOFEMAT 20m y conciliación de linderos con PHINA.': 'Georeferenced topographic survey, validation of the 20 m ZOFEMAT strip, and boundary reconciliation with PHINA.',
+            'TURISMO / HOSPITALIDAD': 'TOURISM / HOSPITALITY', 'Estudio Eco-Resort Loreto': 'Loreto Eco-Resort Study', 'Cap Rate Proy.: 8.4% • 18 llaves': 'Proj. Cap Rate: 8.4% • 18 keys',
+            'Modelado financiero ADR/RevPAR, estructura S. de R.L., cumplimiento ISH BCS y hoja de ruta para licenciamiento RNT.': 'ADR/RevPAR financial modeling, S. de R.L. structure, BCS lodging tax (ISH) compliance, and roadmap for RNT licensing.',
+            'Matriz Ambiental Todos Santos': 'Todos Santos Environmental Matrix', 'MIA & DTU Aprobados': 'MIA & DTU Approved',
+            'Evaluación integral de impacto ambiental, manejo hídrico CONAGUA y bitácora de condicionantes ecológicas.': 'Comprehensive environmental impact assessment, CONAGUA water management, and log of ecological permit conditions.',
+            'Régimen Condominal Cabo del Este': 'East Cape Condominium Regime', '24 Unidades • Escrow': '24 Units • Escrow',
+            'Redacción de contratos de promesa bilingües, poderes especiales (POA) y reglamento interno HOA para rentas vacacionales.': 'Drafting of bilingual promise agreements, special powers of attorney (POA), and HOA rules for vacation rentals.',
+            'Análisis de Uso de Suelo Mulegé': 'Mulegé Land Use Analysis', '12.5 Ha • Mapa Multi-capa': '12.5 ha • Multi-Layer Map',
+            'Superposición satelital de PDU, Áreas Naturales Protegidas (ANP) y conectividad vial/eléctrica para master plan.': 'Satellite overlay of the PDU, Protected Natural Areas (ANP), and road/power connectivity for a master plan.',
+            'Consultora Legal Asociada — Fideicomisos y Contratos CLM': 'Associate Legal Consultant — Trusts and CLM Contracts',
+            'Participación certificada en Due Diligence inmobiliario, estructuración de fideicomiso en Zona Restringida (SRE/RNIE) y revisión de contratos bilingües para el Expediente #CA-2026-01 en Baja California Sur.': 'Certified participation in real estate due diligence, Restricted Zone trust structuring (SRE/RNIE), and bilingual contract review for File #CA-2026-01 in Baja California Sur.',
+            'Emitido: Enero 2026': 'Issued: January 2026',
+            'Especialista GIS / Topografía UTM Zona 12N': 'GIS Specialist / UTM Zone 12N Surveying',
+            'Participación certificada en procesamiento geoespacial EPSG:32612, validación de linderos frente a ZOFEMAT/ANP y generación de entregables GeoJSON para proyecto Eco-Resort en La Paz, BCS.': 'Certified participation in EPSG:32612 geospatial processing, boundary validation against ZOFEMAT/ANP, and production of GeoJSON deliverables for an eco-resort project in La Paz, BCS.',
+            'Emitido: Febrero 2026': 'Issued: February 2026',
+            '✕ Código "{code}" no encontrado. Prueba con CA-CERT-2026-01 o CA-CERT-2026-02.': '✕ Code "{code}" not found. Try CA-CERT-2026-01 or CA-CERT-2026-02.', 'vacío': 'empty',
+            '✓ CERTIFICADO VÁLIDO': '✓ VALID CERTIFICATE', 'Ver / Imprimir Certificado': 'View / Print Certificate',
+            'Certificado de Colaboración Profesional': 'Certificate of Professional Collaboration', 'Se certifica que': 'This certifies that', '✓ VERIFICADO': '✓ VERIFIED',
+            'Imprimir / Guardar PDF': 'Print / Save PDF', 'Cerrar': 'Close'
+        };
+
+        let currentLang = 'es';
+
+        /* Traduce un texto en español al idioma activo; {variables} se sustituyen con vars */
+        function T(es, vars) {
+            let s = currentLang === 'en' ? (EN_TEXT[es] || es) : es;
+            if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => k in vars ? vars[k] : m);
+            return s;
+        }
+
+        /* Registra una sola vez los textos y atributos fijos con su original en español */
+        const STATIC_I18N = [];
+        function collectStaticI18n() {
+            const norm = s => s.replace(/\s+/g, ' ').trim();
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                if (node.parentElement.closest('script, style, [data-i18n]')) continue;
+                const es = norm(node.nodeValue);
+                if (!EN_TEXT[es]) continue;
+                const raw = node.nodeValue;
+                const pre = raw.match(/^\s*/)[0], post = raw.match(/\s*$/)[0];
+                STATIC_I18N.push(() => { node.nodeValue = pre + T(es) + post; });
+            }
+            ['placeholder', 'aria-label', 'title', 'alt'].forEach(attr => {
+                document.querySelectorAll('[' + attr + ']').forEach(el => {
+                    const es = norm(el.getAttribute(attr));
+                    if (EN_TEXT[es]) STATIC_I18N.push(() => el.setAttribute(attr, T(es)));
+                });
+            });
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.getElementById('lang-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-sm bg-brass text-navy transition' : 'px-2.5 py-1 rounded-sm text-slate-300 hover:text-white transition';
+            document.getElementById('lang-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-sm bg-brass text-navy transition' : 'px-2.5 py-1 rounded-sm text-slate-300 hover:text-white transition';
+            const dict = I18N[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.dataset.i18n;
+                if (dict[k]) el.innerHTML = dict[k];
+            });
+            STATIC_I18N.forEach(apply => apply());
+            renderAll();
+        }
+
+        /* Vuelve a dibujar todo el contenido dinámico conservando el estado actual */
+        function renderAll() {
+            setTrustStep(activeTrustStep);
+            renderDD();
+            renderCLM();
+            renderHoldingTable();
+            updateTaxCalc();
+            renderEsg();
+            updateTourCalc();
+            renderClientWorkspace();
+            filterPortfolio(activePortfolioCat);
+            if (lastCertCode !== null) renderCertResult();
+            fillCertModal();
+            renderCoworkingConfirm();
+        }
+
+        /* Legal Module */
+        const TRUST_STEPS = [
+            'Revisión de identidad (KYC), carta de oferta y depósito de garantía en cuenta Escrow bilingüe con cláusulas de salida protegidas.',
+            'Solicitud y obtención del permiso de la Secretaría de Relaciones Exteriores (SRE) para constituir el fideicomiso bancario en Zona Restringida (50 años renovables).',
+            'Firma de escritura pública ante Notario en Baja California Sur, liquidación de impuestos (ISABI, avalúo, derechos) y entrega de posesión.',
+            'Inscripción en el Registro Público de la Propiedad y alta obligatoria ante el Registro Nacional de Inversiones Extranjeras (RNIE).'
+        ];
+        let activeTrustStep = 0;
+        function setTrustStep(i) {
+            activeTrustStep = i;
+            document.querySelectorAll('.trust-step-btn').forEach((b, idx) => {
+                b.className = idx === i
+                    ? 'trust-step-btn p-3.5 rounded bg-brass text-navy font-bold text-left text-xs sm:text-sm transition'
+                    : 'trust-step-btn p-3.5 rounded bg-navy border border-borderline text-slate-300 font-semibold text-left text-xs sm:text-sm hover:border-brass transition';
+            });
+            document.getElementById('trust-step-detail').textContent = T(TRUST_STEPS[i]);
+        }
+        const DD_ITEMS = [
+            'Certificado de Libertad de Gravamen', 'Validación de Título vs. Ejido (PHINA)',
+            'Plano Topográfico UTM Zona 12N', 'Constancia de No Adeudo Predial / Agua',
+            'Factibilidad de Uso de Suelo (PDU)', 'Revisión de Colindancia ZOFEMAT / ANP'
+        ];
+        function renderDD() {
+            const checked = [...document.querySelectorAll('.dd-check')].map(c => c.checked);
+            document.getElementById('dd-list').innerHTML = DD_ITEMS.map((item, i) => `
+                <label class="flex items-center gap-3 p-3 rounded bg-navy border border-borderline cursor-pointer text-sm text-slate-200">
+                    <input type="checkbox" class="dd-check accent-[#C5A059]" onchange="updateDD()" ${checked[i] ? 'checked' : ''}>
+                    <span>${T(item)}</span>
+                </label>
+            `).join('');
+        }
+        function updateDD() {
+            const checks = document.querySelectorAll('.dd-check');
+            const done = [...checks].filter(c => c.checked).length;
+            const pct = Math.round((done / checks.length) * 100);
+            document.getElementById('dd-pct').textContent = pct + '%';
+            document.getElementById('dd-bar').style.width = pct + '%';
+        }
+        const CLM_TEMPLATES = [
+            { t: 'Promesa de Compraventa (Bilingüe)', d: 'Condiciones suspensivas, Escrow y penalidades.' },
+            { t: 'Instrucción al Fiduciario', d: 'Cesión de derechos fideicomisarios o designación de beneficiarios.' },
+            { t: 'Poder Especial (POA)', d: 'Representación legal ante Notario, SRE y bancos.' },
+            { t: 'Estatutos S. de R.L. de C.V.', d: 'Gobierno corporativo y reparto de utilidades.' }
+        ];
+        function renderCLM() {
+            document.getElementById('clm-list').innerHTML = CLM_TEMPLATES.map(c => `
+                <div class="p-3.5 rounded bg-navy border border-borderline flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-sm font-semibold text-white">${T(c.t)}</div>
+                        <div class="text-xs text-slate-400 mt-0.5">${T(c.d)}</div>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-panel text-slate-300 border border-borderline shrink-0">NOM-151</span>
+                </div>
+            `).join('');
+        }
+
+        /* Tax Module */
+        function updateTaxCalc() {
+            const val = Number(document.getElementById('tax-val').value);
+            const fx = Number(document.getElementById('tax-fx').value) || 20;
+            const type = document.getElementById('tax-type').value;
+            document.getElementById('tax-val-lbl').textContent = '$' + val.toLocaleString('en-US');
+            const isabi = val * 0.025;
+            const notary = val * 0.015;
+            const setup = type === 'trust' ? 3200 : 2400;
+            const totalUsd = isabi + notary + setup;
+            document.getElementById('tax-results').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-300">${T('ISABI estimado (2.5%)')}</span><span class="font-mono text-white">$${Math.round(isabi).toLocaleString('en-US')} USD</span></div>
+                <div class="flex justify-between"><span class="text-slate-300">${T('Honorarios Notariales y RPP')}</span><span class="font-mono text-white">$${Math.round(notary).toLocaleString('en-US')} USD</span></div>
+                <div class="flex justify-between"><span class="text-slate-300">${T(type === 'trust' ? 'Constitución Fideicomiso / SRE' : 'Constitución S. de R.L.')}</span><span class="font-mono text-white">$${setup.toLocaleString('en-US')} USD</span></div>
+                <div class="pt-3 border-t border-borderline flex justify-between text-base font-bold text-brass"><span>${T('Total Estimado (USD)')}</span><span class="font-mono">$${Math.round(totalUsd).toLocaleString('en-US')} USD</span></div>
+                <div class="flex justify-between text-xs text-slate-400"><span>${T('Equivalente MXN (TC {fx})', { fx })}</span><span class="font-mono">$${Math.round(totalUsd * fx).toLocaleString('en-US')} MXN</span></div>
+            `;
+        }
+        function renderHoldingTable() {
+            const rows = [
+                ['Uso ideal', 'Residencial / Playa', 'Negocios / Rentas', 'Desarrollos / Socios'],
+                ['Plazo', '50 años renovables', 'Indefinido', 'Indefinido'],
+                ['Permiso SRE', 'Requerido', 'Aviso RNIE', 'Aviso RNIE'],
+                ['Costo anual', 'Cuota bancaria', 'Contabilidad mensual', 'Contabilidad + comisario']
+            ];
+            document.getElementById('holding-table-body').innerHTML = rows.map(r => `
+                <tr><td class="py-3 font-medium text-slate-400">${T(r[0])}</td><td class="py-3">${T(r[1])}</td><td class="py-3">${T(r[2])}</td><td class="py-3">${T(r[3])}</td></tr>
+            `).join('');
+        }
+
+        /* GIS Module */
+        function toggleLayer(id, show) {
+            document.getElementById(id).style.display = show ? '' : 'none';
+        }
+        function updateGisCoords(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const rx = (e.clientX - rect.left) / rect.width;
+            const ry = (e.clientY - rect.top) / rect.height;
+            const east = Math.round(547500 + rx * 2000).toLocaleString('en-US');
+            const north = Math.round(2895500 - ry * 2000).toLocaleString('en-US');
+            document.getElementById('gis-coords').textContent = `X: ${east} m E | Y: ${north} m N`;
+        }
+        function downloadGeoJSON() {
+            const data = { type: 'FeatureCollection', crs: { name: 'EPSG:32612' }, features: [{ type: 'Feature', properties: { name: T('Predio BCS Demo'), area_ha: 4.28 }, geometry: { type: 'Polygon', coordinates: [[[548100,2894500],[548350,2894520],[548380,2894310],[548120,2894290],[548100,2894500]]] } }] };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob); a.download = T('predio_bcs_utm12n.geojson'); a.click();
+        }
+
+        /* ESG Module */
+        function renderEsg() {
+            const z = document.getElementById('esg-zone').value;
+            const s = document.getElementById('esg-scale').value;
+            const items = [
+                { t: 'Manifestación de Impacto Ambiental (MIA)', st: z === 'urban' && s === 'res' ? 'Exento / IP' : 'Obligatorio', c: z === 'urban' && s === 'res' ? 'text-emerald-400' : 'text-brass' },
+                { t: 'Concesión ZOFEMAT (SEMARNAT)', st: z === 'coastal' ? 'Requerida (20m)' : 'No aplica', c: z === 'coastal' ? 'text-slate-200' : 'text-slate-400' },
+                { t: 'Permiso CONAGUA / Manejo Hídrico', st: s === 'res' ? 'Factibilidad local' : 'Evaluación federal', c: s === 'res' ? 'text-emerald-400' : 'text-brass' }
+            ];
+            document.getElementById('esg-matrix').innerHTML = items.map(i => `
+                <div class="content-panel p-6">
+                    <div class="text-xs font-mono ${i.c} font-semibold mb-2 uppercase">${T(i.st)}</div>
+                    <h4 class="text-base font-bold text-white">${T(i.t)}</h4>
+                </div>
+            `).join('');
+        }
+
+        /* Tourism Module */
+        function setTourPreset(adr, occ, units) {
+            document.getElementById('tour-adr').value = adr;
+            document.getElementById('tour-occ').value = occ;
+            document.getElementById('tour-units').value = units;
+            updateTourCalc();
+        }
+        function updateTourCalc() {
+            const adr = Number(document.getElementById('tour-adr').value);
+            const occ = Number(document.getElementById('tour-occ').value);
+            const units = Number(document.getElementById('tour-units').value);
+            const ota = document.getElementById('tour-ota').checked ? 0.84 : 1;
+            document.getElementById('tour-adr-lbl').textContent = '$' + adr;
+            document.getElementById('tour-occ-lbl').textContent = occ + '%';
+            document.getElementById('tour-units-lbl').textContent = units;
+            const revpar = adr * (occ / 100) * ota;
+            const grossYear = revpar * 365 * units;
+            const noi = grossYear * 0.52;
+            document.getElementById('tour-results').innerHTML = `
+                <div class="p-4 rounded bg-navy border border-borderline"><div class="text-xs font-mono text-slate-400">${T('RevPAR Neto')}</div><div class="text-2xl font-bold font-mono text-brass">$${Math.round(revpar)}</div></div>
+                <div class="p-4 rounded bg-navy border border-borderline"><div class="text-xs font-mono text-slate-400">${T('Ingreso Bruto Anual')}</div><div class="text-2xl font-bold font-mono text-slate-100">$${Math.round(grossYear).toLocaleString('en-US')}</div></div>
+                <div class="p-4 rounded bg-navy border border-borderline"><div class="text-xs font-mono text-slate-400">${T('NOI Estimado (52%)')}</div><div class="text-2xl font-bold font-mono text-emerald-400">$${Math.round(noi).toLocaleString('en-US')}</div></div>
+                <div class="p-4 rounded bg-navy border border-borderline"><div class="text-xs font-mono text-slate-400">${T('Cumplimiento')}</div><div class="text-sm font-semibold text-white mt-1">${T('RNT + ISH BCS')}</div></div>
+            `;
+        }
+
+        /* Client Workspace, Portfolio & Certificates */
+        const CLIENT_CASES = {
+            case1: {
+                meta: '#CA-2026-01 • Zona Restringida • UTM 12N',
+                name: 'San Juanico Coastal Trust',
+                pct: 78,
+                phases: [
+                    { l: 'Legal / Fideicomiso', v: '100%', c: 'text-emerald-400' },
+                    { l: 'Topografía UTM', v: '90%', c: 'text-brass' },
+                    { l: 'Fiscal USD/MXN', v: '75%', c: 'text-slate-200' },
+                    { l: 'Ambiental ESG', v: '45%', c: 'text-slate-300' }
+                ],
+                docs: [
+                    { n: 'Permiso SRE Fideicomiso', s: 'Aprobado', c: 'bg-verified/20 text-emerald-400 border-verified/50' },
+                    { n: 'Plano Topográfico UTM 12N', s: 'Aprobado', c: 'bg-verified/20 text-emerald-400 border-verified/50' },
+                    { n: 'Escritura Pública (Borrador)', s: 'En Revisión', c: 'bg-brass/15 text-brass border-brass/40' },
+                    { n: 'Estudio MIA / SEMARNAT', s: 'Pendiente', c: 'bg-steel/20 text-slate-300 border-steel/40' },
+                    { n: 'Contrato Promesa Escrow', s: 'Aprobado', c: 'bg-verified/20 text-emerald-400 border-verified/50' }
+                ],
+                logs: [
+                    { d: '18 Ene 2026', a: 'Área Legal', m: 'Autorización SRE emitida y cargada a la bóveda VDR.' },
+                    { d: '10 Ene 2026', a: 'GIS / UTM', m: 'Cotejo de vértices costeros validado sin traslape ZOFEMAT.' },
+                    { d: '03 Ene 2026', a: 'Fiscal', m: 'Cálculo preliminar ISABI y estrategia USD/MXN entregada al cliente.' }
+                ]
+            },
+            case2: {
+                meta: '#CA-2026-02 • Desarrollo Turístico • La Paz, BCS',
+                name: 'La Paz Eco-Resort & Villas',
+                pct: 52,
+                phases: [
+                    { l: 'Legal / S. de R.L.', v: '85%', c: 'text-emerald-400' },
+                    { l: 'Topografía UTM', v: '70%', c: 'text-brass' },
+                    { l: 'Fiscal & ROI', v: '40%', c: 'text-slate-200' },
+                    { l: 'Ambiental / RNT', v: '15%', c: 'text-slate-300' }
+                ],
+                docs: [
+                    { n: 'Acta Constitutiva S. de R.L.', s: 'Aprobado', c: 'bg-verified/20 text-emerald-400 border-verified/50' },
+                    { n: 'Polígono Predio GeoJSON', s: 'En Revisión', c: 'bg-brass/15 text-brass border-brass/40' },
+                    { n: 'Corrida Financiera ADR/RevPAR', s: 'En Revisión', c: 'bg-brass/15 text-brass border-brass/40' },
+                    { n: 'Dictamen DTU / SEMARNAT', s: 'Pendiente', c: 'bg-steel/20 text-slate-300 border-steel/40' },
+                    { n: 'Registro RNT (SECTUR)', s: 'Pendiente', c: 'bg-steel/20 text-slate-300 border-steel/40' }
+                ],
+                logs: [
+                    { d: '22 Ene 2026', a: 'Turismo', m: 'Escenario base proyectado con ocupación 64% y ADR $260 USD.' },
+                    { d: '14 Ene 2026', a: 'Legal', m: 'Estatutos sociales ajustados para admisión de socios extranjeros.' },
+                    { d: '05 Ene 2026', a: 'GIS / UTM', m: 'Levantamiento preliminar con curvas de nivel y acceso carretero.' }
+                ]
+            }
+        };
+
+        const PORTFOLIO_PROJECTS = [
+            { cat: 'legal', tag: 'LEGAL / FIDEICOMISO', title: 'Fideicomiso Costero Bahía de La Paz', metric: 'Cierre en 28 días • $1.8M USD', desc: 'Estructuración completa en Zona Restringida, KYC bancario, permiso SRE e inscripción RNIE para inversionista europeo.' },
+            { cat: 'gis', tag: 'GIS / UTM 12N', title: 'Delimitación Costera San Juanico', metric: '4.28 Ha • EPSG:32612', desc: 'Levantamiento topográfico georreferenciado, validación de franja ZOFEMAT 20m y conciliación de linderos con PHINA.' },
+            { cat: 'tourism', tag: 'TURISMO / HOSPITALIDAD', title: 'Estudio Eco-Resort Loreto', metric: 'Cap Rate Proy.: 8.4% • 18 llaves', desc: 'Modelado financiero ADR/RevPAR, estructura S. de R.L., cumplimiento ISH BCS y hoja de ruta para licenciamiento RNT.' },
+            { cat: 'esg', tag: 'ESG / SEMARNAT', title: 'Matriz Ambiental Todos Santos', metric: 'MIA & DTU Aprobados', desc: 'Evaluación integral de impacto ambiental, manejo hídrico CONAGUA y bitácora de condicionantes ecológicas.' },
+            { cat: 'legal', tag: 'LEGAL / CLM', title: 'Régimen Condominal Cabo del Este', metric: '24 Unidades • Escrow', desc: 'Redacción de contratos de promesa bilingües, poderes especiales (POA) y reglamento interno HOA para rentas vacacionales.' },
+            { cat: 'gis', tag: 'GIS / PDU', title: 'Análisis de Uso de Suelo Mulegé', metric: '12.5 Ha • Mapa Multi-capa', desc: 'Superposición satelital de PDU, Áreas Naturales Protegidas (ANP) y conectividad vial/eléctrica para master plan.' }
+        ];
+
+        const CERTIFICATES = {
+            'CA-CERT-2026-01': {
+                id: 'CA-CERT-2026-01',
+                name: 'Lic. Elena Navarro Morales',
+                role: 'Consultora Legal Asociada — Fideicomisos y Contratos CLM',
+                scope: 'Participación certificada en Due Diligence inmobiliario, estructuración de fideicomiso en Zona Restringida (SRE/RNIE) y revisión de contratos bilingües para el Expediente #CA-2026-01 en Baja California Sur.',
+                date: 'Emitido: Enero 2026'
+            },
+            'CA-CERT-2026-02': {
+                id: 'CA-CERT-2026-02',
+                name: 'Ing. Marco A. Delgado',
+                role: 'Especialista GIS / Topografía UTM Zona 12N',
+                scope: 'Participación certificada en procesamiento geoespacial EPSG:32612, validación de linderos frente a ZOFEMAT/ANP y generación de entregables GeoJSON para proyecto Eco-Resort en La Paz, BCS.',
+                date: 'Emitido: Febrero 2026'
+            }
+        };
+
+        let activeCert = null;
+
+        function renderClientWorkspace() {
+            const key = document.getElementById('client-case-select').value;
+            const c = CLIENT_CASES[key];
+            document.getElementById('cw-meta').textContent = T(c.meta);
+            document.getElementById('cw-name').textContent = c.name;
+            document.getElementById('cw-pct').textContent = c.pct + '%';
+            document.getElementById('cw-bar').style.width = c.pct + '%';
+            document.getElementById('cw-phases').innerHTML = c.phases.map(p => `
+                <div class="p-4 rounded bg-navy border border-borderline">
+                    <div class="text-[11px] font-mono text-slate-400 mb-1">${T(p.l)}</div>
+                    <div class="text-xl font-bold font-mono ${p.c}">${p.v}</div>
+                </div>
+            `).join('');
+            document.getElementById('cw-docs').innerHTML = c.docs.map(d => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded bg-navy border border-borderline">
+                    <span class="text-sm text-slate-200 font-medium">${T(d.n)}</span>
+                    <span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded border ${d.c} shrink-0">${T(d.s)}</span>
+                </div>
+            `).join('');
+            document.getElementById('cw-logs').innerHTML = c.logs.map(l => `
+                <div class="p-3.5 rounded bg-navy border-l-2 border-brass">
+                    <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
+                        <span>${T(l.d)}</span><span class="text-slate-200 font-semibold">${T(l.a)}</span>
+                    </div>
+                    <div class="text-sm text-slate-300">${T(l.m)}</div>
+                </div>
+            `).join('');
+        }
+
+        let lastApplication = null;
+        function sendCoworkingWhatsApp(region) {
+            const name = document.getElementById('cow-name').value.trim() || 'Profesional';
+            const spec = document.getElementById('cow-spec').value;
+            const mod = document.getElementById('cow-mod').value;
+            const url = document.getElementById('cow-url').value.trim() || 'N/A';
+            lastApplication = { name, spec, mod, region };
+            renderCoworkingConfirm();
+            openWhatsApp(region, `${T('Hola Cavieses y Asociados — Postulación Red de Coworking')}\n${T('Nombre')}: ${T(name)}\n${T('Especialidad')}: ${T(spec)}\n${T('Modalidad')}: ${T(mod)}\n${T('Portafolio/LinkedIn')}: ${url}`);
+        }
+        function renderCoworkingConfirm() {
+            if (!lastApplication) return;
+            const { name, spec, mod, region } = lastApplication;
+            const box = document.getElementById('cow-confirm');
+            box.classList.remove('hidden');
+            box.textContent = T('✓ Postulación preparada para {name} ({spec} • {mod}). Abriendo WhatsApp ({region})...', { name: T(name), spec: T(spec), mod: T(mod), region: region.toUpperCase() });
+        }
+
+        let activePortfolioCat = 'all';
+        function filterPortfolio(cat) {
+            activePortfolioCat = cat;
+            document.querySelectorAll('.pf-btn').forEach(btn => {
+                const match = btn.dataset.cat === cat;
+                btn.className = match
+                    ? 'pf-btn px-3.5 py-2 rounded bg-brass text-navy font-bold'
+                    : 'pf-btn px-3.5 py-2 rounded bg-panel border border-borderline text-slate-300 hover:border-brass';
+            });
+            const items = cat === 'all' ? PORTFOLIO_PROJECTS : PORTFOLIO_PROJECTS.filter(p => p.cat === cat);
+            document.getElementById('portfolio-grid').innerHTML = items.map(p => `
+                <article class="content-panel p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[11px] font-mono text-brass font-semibold mb-2">${T(p.tag)}</div>
+                        <h4 class="text-base font-bold text-white mb-2">${T(p.title)}</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-4">${T(p.desc)}</p>
+                    </div>
+                    <div class="pt-3 border-t border-borderline font-mono text-xs text-slate-300">${T(p.metric)}</div>
+                </article>
+            `).join('');
+        }
+
+        let lastCertCode = null;
+        function verifyCert(presetId) {
+            const input = document.getElementById('cert-input');
+            lastCertCode = (presetId || input.value).trim().toUpperCase();
+            if (presetId) input.value = presetId;
+            renderCertResult();
+        }
+        function renderCertResult() {
+            const code = lastCertCode;
+            const out = document.getElementById('cert-result');
+            out.classList.remove('hidden');
+
+            const cert = CERTIFICATES[code];
+            if (!cert) {
+                out.innerHTML = `<div class="p-4 rounded bg-navy border border-red-800 text-red-300 text-sm font-mono">${T('✕ Código "{code}" no encontrado. Prueba con CA-CERT-2026-01 o CA-CERT-2026-02.', { code: code || T('vacío') })}</div>`;
+                return;
+            }
+            activeCert = cert;
+            out.innerHTML = `
+                <div class="p-6 rounded bg-navy border border-verified flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-semibold">${T('✓ CERTIFICADO VÁLIDO')} • ${cert.id}</div>
+                        <div class="text-xl font-bold text-white">${cert.name}</div>
+                        <div class="text-sm font-semibold text-brass">${T(cert.role)}</div>
+                        <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">${T(cert.scope)}</p>
+                        <div class="text-[11px] font-mono text-slate-400 pt-1">${T(cert.date)} • Cavieses y Asociados</div>
+                    </div>
+                    <button type="button" onclick="openCertModal()" class="shrink-0 px-5 py-2.5 btn-primary text-xs">${T('Ver / Imprimir Certificado')}</button>
+                </div>
+            `;
+        }
+
+        function openCertModal() {
+            if (!activeCert) return;
+            fillCertModal();
+            document.getElementById('cert-modal').classList.remove('hidden');
+        }
+        function fillCertModal() {
+            if (!activeCert) return;
+            document.getElementById('cm-id').textContent = 'ID: ' + activeCert.id;
+            document.getElementById('cm-name').textContent = activeCert.name;
+            document.getElementById('cm-role').textContent = T(activeCert.role);
+            document.getElementById('cm-scope').textContent = T(activeCert.scope);
+            document.getElementById('cm-date').textContent = T(activeCert.date);
+        }
+
+        function closeCertModal() {
+            document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        /* Initialize All Modules */
+        collectStaticI18n();
+        renderAll();
+    </script>
+</body>
+</html>
